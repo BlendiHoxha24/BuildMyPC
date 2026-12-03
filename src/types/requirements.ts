@@ -35,4 +35,5 @@ export const requirementsSchema = z.object({
 
 export type Requirements = z.infer<typeof requirementsSchema>
 export type Usage = Requirements['usage']
+export type Priority = Requirements['priority']
 export type Preferences = Omit<Requirements, 'budget' | 'usage'>

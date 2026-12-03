@@ -2,7 +2,8 @@ import type { Product } from '@/catalogue/schemas'
 import { worstStatus } from '@/compatibility/engine'
 import { StatusIcon } from '@/components/ui/StatusIcon'
 import { useLocale } from '@/hooks/useLocale'
-import { previewPart, useBuilderStore } from '@/state/builderStore'
+import { useBuilderStore } from '@/state/builderStore'
+import { previewPart } from '@/state/selection'
 import { explain } from '@/utils/explain'
 
 /** Whether a product fits the current build, and why. Empty if nothing applies. */

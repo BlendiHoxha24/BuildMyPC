@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import { nextCategory } from '@/assistant/suggest'
 import { BudgetBar } from '@/components/builder/BudgetBar'
 import { BuilderBoard } from '@/components/builder/BuilderBoard'
 import { CompatibilityReport } from '@/components/builder/CompatibilityReport'
 import { PartPicker } from '@/components/builder/PartPicker'
+import { Suggestion } from '@/components/builder/Suggestion'
 import { RequirementsSummary } from '@/components/builder/RequirementsSummary'
 import { SaveBuild } from '@/components/builds/SaveBuild'
 import { secondaryButton } from '@/components/ui/buttonStyles'
 import { useCatalogue } from '@/hooks/useCatalogue'
 import { useLocale } from '@/hooks/useLocale'
-import { getCompatibility, useBuilderStore } from '@/state/builderStore'
+import { useBuilderStore } from '@/state/builderStore'
+import { getCompatibility } from '@/state/selection'
 import type { ComponentCategory } from '@/types/component'
 
 // Stable, so React calls it only when the heading appears.
@@ -24,7 +27,7 @@ export function Builder({ onEdit, onRestart }: BuilderProps) {
   const { builder, builds, summary } = useLocale().messages
   const catalogue = useCatalogue()
   const [category, setCategory] = useState<ComponentCategory>('cpu')
-  const selection = useBuilderStore((state) => state.selection)
+  const { selection, budget, usage, preferences } = useBuilderStore()
   const removedCount = useBuilderStore((state) => state.removedCount)
   const refresh = useBuilderStore((state) => state.refresh)
   // Chosen parts are kept in this browser, so their data may have changed.
@@ -80,6 +83,18 @@ export function Builder({ onEdit, onRestart }: BuilderProps) {
           results={results}
         />
         <div className="lg:row-span-2">
+          {budget !== null && usage !== null && (
+            <Suggestion
+              category={category}
+              requirements={{ budget, usage, ...preferences }}
+              onCategory={setCategory}
+              onAccept={() => {
+                const { selection } = useBuilderStore.getState()
+                const next = nextCategory(selection, usage)
+                if (next) setCategory(next)
+              }}
+            />
+          )}
           <PartPicker category={category} onNext={setCategory} />
         </div>
         <CompatibilityReport results={results} />

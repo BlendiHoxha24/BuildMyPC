@@ -103,3 +103,26 @@ test('starting over asks first', async () => {
   await click('button', 'Start over')
   expect(screen.getByRole('heading', { name: 'Start a build' })).toBeVisible()
 })
+
+test('suggestions lead to a complete build, one part at a time', async () => {
+  await answerQuestionnaire('1200')
+  await click('button', /^Accept/)
+  expect(
+    screen.getByRole('heading', { name: 'Suggested motherboard' }),
+  ).toBeVisible()
+  const first = screen.getByRole('button', { name: /^Accept/ }).textContent
+  await click('button', 'Show another')
+  expect(screen.getByRole('button', { name: /^Accept/ })).not.toHaveTextContent(
+    first,
+  )
+
+  await click('button', /^Processor/)
+  expect(
+    screen.getByRole('heading', { name: 'Processor: already chosen' }),
+  ).toBeVisible()
+  await click('button', 'Continue with: motherboard')
+  for (let part = 1; part < 8; part += 1) await click('button', /^Accept/)
+  expect(screen.getByText(/^Every part is chosen/)).toBeVisible()
+  const { selection } = useBuilderStore.getState()
+  expect(Object.keys(selection)).toHaveLength(8)
+})

@@ -1,5 +1,6 @@
 import { useLocale } from '@/hooks/useLocale'
-import { getRemaining, getTotal, useBuilderStore } from '@/state/builderStore'
+import { useBuilderStore } from '@/state/builderStore'
+import { getRemaining, getTotal } from '@/state/selection'
 import { formatPrice } from '@/utils/formatPrice'
 
 export function BudgetBar() {

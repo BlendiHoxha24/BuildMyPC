@@ -33,3 +33,6 @@ coverage
 # Playwright
 test-results
 playwright-report
+
+# Built by npm run build:functions
+supabase/functions

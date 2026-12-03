@@ -1,7 +1,7 @@
 import type { Store } from '@/catalogue/schemas'
 import type { CatalogueView, Listing } from '@/catalogue/view'
 import type { CheckResult } from '@/compatibility/engine'
-import { getCompatibility, getTotal, selectItems } from '@/state/builderStore'
+import { getCompatibility, getTotal, selectItems } from '@/state/selection'
 import type { BuildItem } from '@/types/build'
 import { COMPONENT_CATEGORIES, type ComponentCategory } from '@/types/component'
 

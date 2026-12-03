@@ -5,5 +5,6 @@ enabled = true
 sql_paths = ["./seed.sql"]
 
 [functions.assistant]
-verify_jwt = true
+# The function checks the caller through the database, which verifies the token.
+verify_jwt = false
 entrypoint = "./functions/assistant/index.js"

@@ -1,12 +1,12 @@
 import { beforeEach, expect, test } from 'vitest'
 import type { Product } from '@/catalogue/schemas'
+import { useBuilderStore } from '@/state/builderStore'
 import {
   getCompatibility,
   getRemaining,
   getTotal,
   previewPart,
-  useBuilderStore,
-} from '@/state/builderStore'
+} from '@/state/selection'
 
 const base = { brand: 'Test', status: 'approved', isDemo: false } as const
 const cpu: Product = {

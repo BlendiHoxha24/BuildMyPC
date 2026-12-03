@@ -8,13 +8,8 @@ import { useCatalogue } from '@/hooks/useCatalogue'
 import { useLocale } from '@/hooks/useLocale'
 import { backend } from '@/services/api'
 import { buildsQuery } from '@/services/api/queries'
-import {
-  getTotal,
-  isSameBuild,
-  selectItems,
-  toDraft,
-  useBuilderStore,
-} from '@/state/builderStore'
+import { isSameBuild, toDraft, useBuilderStore } from '@/state/builderStore'
+import { getTotal, selectItems } from '@/state/selection'
 import { MAX_BUILD_NAME, type SavedBuild } from '@/types/build'
 import { formatDate } from '@/utils/formatDate'
 import { formatPrice } from '@/utils/formatPrice'

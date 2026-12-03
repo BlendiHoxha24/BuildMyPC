@@ -1,5 +1,6 @@
 import { account, builds } from '@/i18n/enAccount'
 import { admin } from '@/i18n/enAdmin'
+import { assistant } from '@/i18n/enAssistant'
 import { builder, questionnaire } from '@/i18n/enBuilder'
 import { catalogue, stores } from '@/i18n/enCatalogue'
 import {
@@ -36,6 +37,7 @@ export const en = {
   builds,
   summary,
   admin,
+  assistant,
   loading: 'Loading',
   questionnaire,
   builder,
