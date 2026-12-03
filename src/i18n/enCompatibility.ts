@@ -137,6 +137,10 @@ export const specs: Record<SpecRef, string> = {
   'cooler.radiatorMm': 'radiator size',
 }
 
+/** One specification that is missing, for a list inside a sentence. */
+export const missingSpec = (part: string, spec: string) =>
+  `${part.toLowerCase()} ${spec}`
+
 /** Specification values that are words rather than model codes. */
 export const specValues = {
   air: 'air',

@@ -5,14 +5,19 @@ import type { ComponentCategory } from '@/types/component'
 /** Turns a check's verdict into a sentence. */
 export function explain(
   { reason, values, missing }: Verdict,
-  { parts, reasons, specs }: Pick<Messages, 'parts' | 'reasons' | 'specs'>,
+  {
+    parts,
+    reasons,
+    specs,
+    missingSpec,
+  }: Pick<Messages, 'parts' | 'reasons' | 'specs' | 'missingSpec'>,
 ): string {
   const facts: Verdict['values'] = {
     ...values,
     missing: missing
       .map((ref) => {
         const part = parts[ref.split('.')[0] as ComponentCategory]
-        return `${part.toLowerCase()} ${specs[ref]}`
+        return missingSpec(part, specs[ref])
       })
       .join(', '),
   }

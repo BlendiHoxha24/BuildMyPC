@@ -5,6 +5,7 @@ import { builder, questionnaire } from '@/i18n/enBuilder'
 import { catalogue, stores } from '@/i18n/enCatalogue'
 import {
   checks,
+  missingSpec,
   reasons,
   specs,
   specValues,
@@ -27,6 +28,7 @@ const parts: Record<ComponentCategory, string> = {
 export const en = {
   parts,
   checks,
+  missingSpec,
   reasons,
   specs,
   specValues,
@@ -51,6 +53,7 @@ export const en = {
     admin: 'Admin',
     startBuild: 'Start a build',
     menu: 'Menu',
+    language: 'Language',
     skip: 'Skip to content',
   },
   footer: {

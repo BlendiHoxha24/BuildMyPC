@@ -37,7 +37,6 @@ export const catalogue = {
   page: (page: number, total: number) => `Page ${page} of ${total}`,
   previous: 'Previous',
   next: 'Next',
-  from: 'From',
   noPrice: 'No price',
   storeCount: (n: number) => (n === 1 ? '1 store' : `${n} stores`),
 
@@ -48,7 +47,6 @@ export const catalogue = {
   compareEmpty:
     'Choose a category in the catalogue, then select the parts to compare.',
   browse: 'Browse components',
-  remove: 'Remove',
 
   specs: 'Specifications',
   specSource: 'Source of these specifications',

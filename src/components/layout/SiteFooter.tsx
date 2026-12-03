@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+import { LanguageSwitch } from '@/components/layout/LanguageSwitch'
 import { useLocale } from '@/hooks/useLocale'
 
 export function SiteFooter() {
@@ -7,12 +8,15 @@ export function SiteFooter() {
     <footer className="border-t border-edge">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-sm sm:px-8">
         <p className="text-ink-soft">{messages.footer.noSales}</p>
-        <Link
-          to="/#how-it-works"
-          className="flex min-h-11 items-center font-medium hover:underline"
-        >
-          {messages.nav.howItWorks}
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-8">
+          <Link
+            to="/#how-it-works"
+            className="flex min-h-11 items-center font-medium hover:underline"
+          >
+            {messages.nav.howItWorks}
+          </Link>
+          <LanguageSwitch />
+        </div>
       </div>
     </footer>
   )

@@ -51,7 +51,6 @@ export const admin = {
   categories: 'Categories shown to visitors',
 
   newProduct: 'New product',
-  editProduct: 'Edit product',
   kind: 'Kind of part',
   name: 'Exact model name',
   status: 'Status',
@@ -78,7 +77,6 @@ export const admin = {
   save: 'Save',
   saved: 'Saved',
   delete: 'Delete',
-  edit: 'Edit',
   confirmDelete: (name: string) => `Delete “${name}”? This cannot be undone.`,
   inUse:
     'This could not be deleted. If saved builds use it, set it to draft instead.',
@@ -94,7 +92,6 @@ export const admin = {
   sku: 'Store’s product code',
   wrongSite: 'The link must be on the store’s website.',
   confirmOffer: 'I checked it: price is correct today',
-  checkedByUs: 'Checked by us',
 
   newStore: 'New store',
   storeName: 'Store name',

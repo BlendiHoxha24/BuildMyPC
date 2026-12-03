@@ -29,14 +29,14 @@ export function SiteHeader() {
           aria-expanded={isOpen}
           aria-controls="main-nav"
           onClick={() => setIsOpen(!isOpen)}
-          className="min-h-11 rounded-md border border-edge px-4 font-medium md:hidden"
+          className="min-h-11 rounded-md border border-edge px-4 font-medium lg:hidden"
         >
           {nav.menu}
         </button>
         <nav
           id="main-nav"
           aria-label={nav.label}
-          className={`${isOpen ? 'flex' : 'hidden'} w-full flex-col gap-1 py-3 md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:py-0`}
+          className={`${isOpen ? 'flex' : 'hidden'} w-full flex-col gap-1 py-3 lg:flex lg:w-auto lg:flex-row lg:items-center lg:gap-6 lg:py-0`}
         >
           <Link to="/components" onClick={close} className={linkClass}>
             {nav.components}
