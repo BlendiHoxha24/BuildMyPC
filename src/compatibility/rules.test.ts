@@ -202,6 +202,11 @@ const CASES: Record<CompatibilityCheckId, Case[]> = {
     ],
     [{ gpu: { lengthMm: 300 }, case: {} }, VERIFY, 'missingSpecs'],
   ],
+  gpuThickness: [
+    [{ gpu: { slots: 2.5 }, case: { maxGpuSlots: 3 } }, OK, 'gpuThicknessFits'],
+    [{ gpu: { slots: 2.5 }, case: { maxGpuSlots: 2 } }, NO, 'gpuTooThick'],
+    [{ gpu: { slots: 2.5 }, case: {} }, VERIFY, 'missingSpecs'],
+  ],
   coolerClearance: [
     [
       {

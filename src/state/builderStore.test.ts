@@ -8,7 +8,9 @@ import {
   useBuilderStore,
 } from '@/state/builderStore'
 
+const base = { brand: 'Test', status: 'approved', isDemo: false } as const
 const cpu: Product = {
+  ...base,
   id: 'cpu-am5',
   name: 'CPU',
   category: 'cpu',
@@ -16,6 +18,7 @@ const cpu: Product = {
 }
 const otherCpu: Product = { ...cpu, id: 'cpu-am4', specs: { socket: 'AM4' } }
 const board: Product = {
+  ...base,
   id: 'board',
   name: 'Board',
   category: 'motherboard',

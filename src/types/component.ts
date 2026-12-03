@@ -10,3 +10,6 @@ export const COMPONENT_CATEGORIES = [
 ] as const
 
 export type ComponentCategory = (typeof COMPONENT_CATEGORIES)[number]
+
+export const isCategory = (text: unknown): text is ComponentCategory =>
+  (COMPONENT_CATEGORIES as readonly unknown[]).includes(text)

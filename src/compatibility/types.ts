@@ -33,6 +33,8 @@ export type ReasonCode =
   | 'boardDoesNotFit'
   | 'gpuFits'
   | 'gpuTooLong'
+  | 'gpuThicknessFits'
+  | 'gpuTooThick'
   | 'coolerFits'
   | 'coolerTooTall'
   | 'radiatorFits'

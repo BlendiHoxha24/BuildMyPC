@@ -1,12 +1,14 @@
-import type { Offer, Store } from '@/catalogue/schemas'
+import { demoProducts } from '@/catalogue/demoProducts'
+import type { Catalogue, Offer, Store } from '@/catalogue/schemas'
+import { KNOWN_STORES } from '@/store-integrations/stores'
 
 // DEMO DATA. Stores, prices and availability are invented. Anything that
 // renders this must label it as sample data.
 
 export const demoStores: Store[] = [
-  { id: 'store-a', name: 'Store A' },
-  { id: 'store-b', name: 'Store B' },
-  { id: 'store-c', name: 'Store C' },
+  { id: 'store-a', name: 'Demo store A', isDemo: true },
+  { id: 'store-b', name: 'Demo store B', isDemo: true },
+  { id: 'store-c', name: 'Demo store C', isDemo: true },
 ]
 
 function demoOffer(
@@ -22,6 +24,8 @@ function demoOffer(
     currency: 'EUR',
     availability,
     productUrl: `https://example.com/${storeId}/${productId}`,
+    source: 'demo',
+    isVerified: false,
     lastCheckedAt: '2026-01-01T00:00:00Z',
   }
 }
@@ -59,3 +63,11 @@ export const demoOffers: Offer[] = [
   demoOffer('demo-cooler-low', 'store-b', 45),
   demoOffer('demo-cooler-liquid', 'store-c', 120),
 ]
+
+/** The catalogue used while no database is connected. */
+export const demoCatalogue: Catalogue = {
+  products: demoProducts,
+  stores: [...demoStores, ...KNOWN_STORES],
+  offers: demoOffers,
+  hiddenCategories: [],
+}

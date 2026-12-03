@@ -12,6 +12,7 @@ export const checks: Record<CompatibilityCheckId, string> = {
   storageInterface: 'Storage connector',
   formFactor: 'Motherboard size',
   gpuClearance: 'Graphics card length',
+  gpuThickness: 'Graphics card thickness',
   coolerClearance: 'Cooler size',
   coolerSocket: 'Cooler mounting',
   coolerCapacity: 'Cooling capacity',
@@ -59,6 +60,10 @@ export const reasons: Record<ReasonCode, string> = {
     'The graphics card is {length} mm long and the case allows {max} mm.',
   gpuTooLong:
     'The graphics card is {length} mm long, but the case allows {max} mm.',
+  gpuThicknessFits:
+    'The graphics card is {slots} slots thick and the case allows {max}.',
+  gpuTooThick:
+    'The graphics card is {slots} slots thick, but the case allows {max}.',
   coolerFits: 'The cooler is {height} mm tall and the case allows {max} mm.',
   coolerTooTall:
     'The cooler is {height} mm tall, but the case allows {max} mm.',
@@ -87,7 +92,7 @@ export const reasons: Record<ReasonCode, string> = {
 }
 
 export const specs: Record<SpecRef, string> = {
-  'cpu.brand': 'brand',
+  'cpu.chipMaker': 'chip maker',
   'cpu.series': 'series',
   'cpu.socket': 'socket',
   'cpu.supportedChipsets': 'supported chipsets',
@@ -107,7 +112,7 @@ export const specs: Record<SpecRef, string> = {
   'ram.capacityGb': 'capacity',
   'ram.modules': 'modules',
   'ram.speedMts': 'speed',
-  'gpu.brand': 'brand',
+  'gpu.chipMaker': 'chip maker',
   'gpu.lengthMm': 'length',
   'gpu.slots': 'thickness in slots',
   'gpu.powerW': 'power',
@@ -121,6 +126,7 @@ export const specs: Record<SpecRef, string> = {
   'psu.twelveVhpwrConnectors': '12VHPWR connectors',
   'case.motherboardFormFactors': 'motherboard sizes',
   'case.maxGpuLengthMm': 'graphics card clearance',
+  'case.maxGpuSlots': 'graphics card thickness allowed, in slots',
   'case.maxCoolerHeightMm': 'cooler clearance',
   'case.radiatorSizesMm': 'radiator sizes',
   'case.psuFormFactors': 'power supply sizes',

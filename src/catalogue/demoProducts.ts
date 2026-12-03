@@ -4,13 +4,19 @@ import type { Product } from '@/catalogue/schemas'
 // but invented, and some are left out on purpose to exercise "Needs
 // verification". Anything that renders them must label them as sample data.
 
-export const demoProducts: Product[] = [
+type DemoProduct = Product extends infer P
+  ? P extends Product
+    ? Omit<P, 'brand' | 'status' | 'isDemo'>
+    : never
+  : never
+
+const products: DemoProduct[] = [
   {
     id: 'demo-cpu',
     category: 'cpu',
     name: 'Sample 6-core AM5 processor',
     specs: {
-      brand: 'AMD',
+      chipMaker: 'AMD',
       series: 'Ryzen 7000',
       socket: 'AM5',
       supportedChipsets: ['A620', 'B650', 'X670', 'B850', 'X870'],
@@ -25,7 +31,7 @@ export const demoProducts: Product[] = [
     category: 'cpu',
     name: 'Sample 8-core AM5 processor',
     specs: {
-      brand: 'AMD',
+      chipMaker: 'AMD',
       series: 'Ryzen 9000',
       socket: 'AM5',
       supportedChipsets: ['A620', 'B650', 'X670', 'B850', 'X870'],
@@ -40,7 +46,7 @@ export const demoProducts: Product[] = [
     category: 'cpu',
     name: 'Sample 10-core LGA1700 processor',
     specs: {
-      brand: 'Intel',
+      chipMaker: 'Intel',
       series: 'Core 14th gen',
       socket: 'LGA1700',
       supportedChipsets: ['H610', 'B760', 'Z790'],
@@ -123,7 +129,7 @@ export const demoProducts: Product[] = [
     category: 'gpu',
     name: 'Sample mid-range NVIDIA card',
     specs: {
-      brand: 'NVIDIA',
+      chipMaker: 'NVIDIA',
       lengthMm: 245,
       slots: 2,
       powerW: 160,
@@ -135,7 +141,7 @@ export const demoProducts: Product[] = [
     category: 'gpu',
     name: 'Sample upper-range AMD card',
     specs: {
-      brand: 'AMD',
+      chipMaker: 'AMD',
       lengthMm: 320,
       slots: 2.5,
       powerW: 260,
@@ -147,7 +153,7 @@ export const demoProducts: Product[] = [
     category: 'gpu',
     name: 'Sample high-end NVIDIA card',
     specs: {
-      brand: 'NVIDIA',
+      chipMaker: 'NVIDIA',
       lengthMm: 340,
       slots: 3,
       powerW: 360,
@@ -207,6 +213,7 @@ export const demoProducts: Product[] = [
     specs: {
       motherboardFormFactors: ['ATX', 'Micro-ATX', 'Mini-ITX'],
       maxGpuLengthMm: 360,
+      maxGpuSlots: 4,
       maxCoolerHeightMm: 165,
       radiatorSizesMm: [240, 280, 360],
       psuFormFactors: ['ATX'],
@@ -219,6 +226,7 @@ export const demoProducts: Product[] = [
     specs: {
       motherboardFormFactors: ['Micro-ATX', 'Mini-ITX'],
       maxGpuLengthMm: 300,
+      maxGpuSlots: 2,
       maxCoolerHeightMm: 140,
       radiatorSizesMm: [240],
       psuFormFactors: ['SFX'],
@@ -267,3 +275,12 @@ export const demoProducts: Product[] = [
     },
   },
 ]
+
+const BRANDS = ['Demo North', 'Demo South', 'Demo West']
+
+export const demoProducts = products.map((product, index) => ({
+  ...product,
+  brand: BRANDS[index % BRANDS.length],
+  status: 'approved',
+  isDemo: true,
+})) as Product[]

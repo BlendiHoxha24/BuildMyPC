@@ -8,6 +8,7 @@ test('checksFor finds a part on either side of a check', () => {
   ])
   expect(checksFor('gpu')).toEqual([
     { id: 'gpuClearance', otherPart: 'case' },
+    { id: 'gpuThickness', otherPart: 'case' },
     { id: 'psuWattage', otherPart: 'psu' },
     { id: 'gpuConnectors', otherPart: 'psu' },
   ])

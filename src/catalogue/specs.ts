@@ -40,7 +40,7 @@ const count = z.int().nonnegative()
 
 export const specSchemas = {
   cpu: z.strictObject({
-    brand: z.enum(['AMD', 'Intel']).optional(),
+    chipMaker: z.enum(['AMD', 'Intel']).optional(),
     series: cpuSeries.optional(),
     socket: socket.optional(),
     supportedChipsets: z.array(chipset).optional(),
@@ -74,7 +74,7 @@ export const specSchemas = {
     speedMts: amount.optional(),
   }),
   gpu: z.strictObject({
-    brand: z.enum(['NVIDIA', 'AMD', 'Intel']).optional(),
+    chipMaker: z.enum(['NVIDIA', 'AMD', 'Intel']).optional(),
     lengthMm: amount.optional(),
     slots: amount.optional(),
     powerW: amount.optional(),
@@ -97,6 +97,8 @@ export const specSchemas = {
   case: z.strictObject({
     motherboardFormFactors: z.array(boardFormFactor).optional(),
     maxGpuLengthMm: amount.optional(),
+    /** Thickest card that fits, in expansion slots. */
+    maxGpuSlots: amount.optional(),
     maxCoolerHeightMm: amount.optional(),
     radiatorSizesMm: z.array(amount).optional(),
     psuFormFactors: z.array(psuFormFactor).optional(),

@@ -37,6 +37,22 @@ export const gpuClearance = defineCheck(
   },
 )
 
+export const gpuThickness = defineCheck(
+  ['gpu', 'case'],
+  ({ gpu, case: pcCase }) => {
+    if (!gpu.slots || !pcCase.maxGpuSlots) {
+      return missingSpecs({
+        'gpu.slots': gpu.slots,
+        'case.maxGpuSlots': pcCase.maxGpuSlots,
+      })
+    }
+    const values = { slots: gpu.slots, max: pcCase.maxGpuSlots }
+    return gpu.slots <= pcCase.maxGpuSlots
+      ? compatible('gpuThicknessFits', values)
+      : incompatible('gpuTooThick', values)
+  },
+)
+
 export const coolerClearance = defineCheck(
   ['cooler', 'case'],
   ({ cooler, case: pcCase }) => {

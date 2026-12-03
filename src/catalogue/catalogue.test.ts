@@ -26,7 +26,14 @@ test('every category has demo parts, all named as samples', () => {
 })
 
 test('specifications with unknown names or spellings are rejected', () => {
-  const product = { id: 'x', name: 'x', category: 'cpu' }
+  const product = {
+    id: 'xx',
+    name: 'x',
+    brand: 'x',
+    category: 'cpu',
+    status: 'approved',
+    isDemo: false,
+  }
   const isValid = (specs: object) =>
     productSchema.safeParse({ ...product, specs }).success
   expect(isValid({ socket: 'AM5' })).toBe(true)

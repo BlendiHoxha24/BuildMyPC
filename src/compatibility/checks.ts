@@ -3,6 +3,7 @@ import {
   coolerClearance,
   formFactor,
   gpuClearance,
+  gpuThickness,
   psuFormFactor,
 } from '@/compatibility/rules/fit'
 import {
@@ -29,6 +30,7 @@ export const CHECKS = {
   storageInterface,
   formFactor,
   gpuClearance,
+  gpuThickness,
   coolerClearance,
   coolerSocket,
   coolerCapacity,
