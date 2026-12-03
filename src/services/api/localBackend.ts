@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { demoCatalogue } from '@/catalogue/demoData'
+import { localCatalogue } from '@/catalogue/demoData'
 import { catalogueSchema, type Catalogue } from '@/catalogue/schemas'
 import {
   auditEntrySchema,
@@ -41,7 +41,7 @@ function read(storage: Storage): Database {
 /** Keeps everything in this browser, starting from the demo catalogue. */
 export function createLocalBackend(storage: Storage): Backend {
   const now = () => new Date().toISOString()
-  const catalogueOf = (db: Database) => db.catalogue ?? demoCatalogue
+  const catalogueOf = (db: Database) => db.catalogue ?? localCatalogue
 
   async function update<T>(change: (db: Database) => T): Promise<T> {
     const db = read(storage)

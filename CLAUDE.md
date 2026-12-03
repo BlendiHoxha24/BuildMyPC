@@ -16,9 +16,10 @@ and external links.
 ## Status
 
 All planned phases are built. Nothing has run against a hosted Supabase project or the real
-Claude API yet, and the catalogue has no real products. Guides for both are in `docs/`.
+Gemini API yet, and no store prices have been imported. Guides are in `docs/`. The site is
+hosted on Netlify, which deploys every push to `main`.
 
-Without `VITE_SUPABASE_*` the app runs in **demo mode** (`isDemoMode`): sample catalogue,
+Without `VITE_SUPABASE_*` the app runs in **demo mode** (`isDemoMode`): real products without prices plus labelled samples,
 builds and admin edits in localStorage, no accounts and no AI chat.
 
 ## Commands
@@ -54,7 +55,7 @@ one test file: `npm test -- src/catalogue/catalogue.test.ts`.
 | `i18n/`               | UI text: English, and Albanian in `sq/`                                       |
 
 Outside `src/`: `supabase/migrations` is the database, `supabase/emulator` stands in for
-Supabase and the Claude API in tests, and `e2e/` holds the browser tests.
+Supabase and the Gemini API in tests, and `e2e/` holds the browser tests.
 
 Products are canonical and separate from offers. An offer links one product to one store,
 with its price, availability, URL and last-checked time.
@@ -73,6 +74,11 @@ with its price, availability, URL and last-checked time.
 - It can only propose a part (`propose_component`); the person accepts it. Rules refuse parts that do not fit.
 - `grounding.ts` drops answers with numbers the assistant was never given.
 - `suggest.ts` ranks parts by fixed rules, and works without AI.
+- The free Gemini tier bars users under 18 or in the EEA, Switzerland or UK, and lets Google use what is sent. Keep the consent step (`AssistantConsent`) while it is used.
+
+## Products
+
+- `catalogue/products.json` and `supabase/products.sql` hold the same real products; a test compares them. Copy values only from the maker's page in `sourceUrl`.
 
 ## Conventions
 
@@ -96,7 +102,6 @@ with its price, availability, URL and last-checked time.
 - Every `VITE_` variable is public. Supabase secret/service-role keys and AI provider keys belong only in Edge Function secrets.
 - Saved configurations need Row Level Security policies in the same migration that creates the table.
 - The app reaches the database only through SQL functions. Revoke and grant each new one, and test access in `database.test.ts`.
-- Keep the headers in `vercel.json` and `netlify.toml` the same.
 - Never commit `.env` files other than `.env.example`.
 
 ## Gotchas

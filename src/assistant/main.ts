@@ -24,7 +24,7 @@ function connect(headers: Headers) {
 
 Deno.serve(
   createHandler({
-    apiKey: Deno.env.get('ANTHROPIC_API_KEY'),
+    apiKey: Deno.env.get('GEMINI_API_KEY'),
     model: Deno.env.get('ASSISTANT_MODEL'),
     takeQuota: async (headers) => {
       const result = await connect(headers).rpc('take_assistant_quota')

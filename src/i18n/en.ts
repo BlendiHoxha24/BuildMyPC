@@ -11,6 +11,7 @@ import {
   specValues,
   statuses,
 } from '@/i18n/enCompatibility'
+import { legal } from '@/i18n/enLegal'
 import { summary } from '@/i18n/enSummary'
 import type { ComponentCategory } from '@/types/component'
 
@@ -40,6 +41,7 @@ export const en = {
   summary,
   admin,
   assistant,
+  legal,
   loading: 'Loading',
   questionnaire,
   builder,

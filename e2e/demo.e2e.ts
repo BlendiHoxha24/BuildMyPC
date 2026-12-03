@@ -90,6 +90,8 @@ test('every page fits the screen in both languages', async ({ page }) => {
     '/admin/stores',
     '/admin/import',
     '/admin/activity',
+    '/privacy',
+    '/terms',
     '/no-such-page',
   ]
   for (const language of ['Shqip', 'English']) {

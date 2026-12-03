@@ -155,6 +155,18 @@ export const routes: RouteObject[] = [
               },
             ],
           },
+          {
+            path: '/privacy',
+            element: page(
+              async () => (await import('@/pages/LegalPage')).PrivacyPage,
+            ),
+          },
+          {
+            path: '/terms',
+            element: page(
+              async () => (await import('@/pages/LegalPage')).TermsPage,
+            ),
+          },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

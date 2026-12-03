@@ -15,6 +15,15 @@ export function SiteFooter() {
           >
             {messages.nav.howItWorks}
           </Link>
+          {(['privacy', 'terms'] as const).map((page) => (
+            <Link
+              key={page}
+              to={`/${page}`}
+              className="flex min-h-11 items-center font-medium hover:underline"
+            >
+              {messages.legal[page].title}
+            </Link>
+          ))}
           <LanguageSwitch />
         </div>
       </div>

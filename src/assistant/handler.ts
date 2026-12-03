@@ -1,4 +1,10 @@
-import Anthropic from '@anthropic-ai/sdk'
+import {
+  ApiError,
+  FinishReason,
+  GoogleGenAI,
+  type Content,
+} from '@google/genai'
+import { z } from 'zod'
 import { isGrounded } from '@/assistant/grounding'
 import {
   assistantRequestSchema,
@@ -10,7 +16,9 @@ import { toView, type CatalogueView } from '@/catalogue/view'
 import type { Catalogue } from '@/catalogue/schemas'
 import { selectItems } from '@/state/selection'
 
-const DEFAULT_MODEL = 'claude-opus-5-5'
+const DEFAULT_MODEL = 'gemini-3.8-flash'
+/** Rounds of tool calls before giving up. */
+const MAX_TURNS = 12
 
 const SYSTEM = `You help people in Kosovo choose parts for a PC in BuildMyPC, one part at a time.
 
@@ -38,10 +46,18 @@ export interface AssistantOptions {
   fetch?: typeof fetch
 }
 
+/** Gemini's safety filters end an answer with one of these. */
+const REFUSALS = new Set<FinishReason | undefined>([
+  FinishReason.SAFETY,
+  FinishReason.PROHIBITED_CONTENT,
+  FinishReason.BLOCKLIST,
+  FinishReason.SPII,
+])
+
 async function answer(
   request: AssistantRequest,
   catalogue: CatalogueView,
-  client: Anthropic,
+  client: GoogleGenAI,
   model: string,
 ): Promise<AssistantReply> {
   const { requirements, items, category, rejected, messages, locale } = request
@@ -56,48 +72,88 @@ async function answer(
     rejectedProductIds: rejected,
   })
   const sources = [context, ...messages.map(({ text }) => text)]
-
-  const final = await client.beta.messages.toolRunner({
-    model,
-    max_tokens: 16000,
-    max_iterations: 12,
-    // Sends the whole short exchange each time, so that none of it is stored.
-    thread: false,
-    output_config: { effort: 'medium' },
-    // If the model declines, the API retries once with another model.
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
-    cache_control: { type: 'ephemeral' },
-    system: SYSTEM,
-    tools: createTools({
-      catalogue,
-      selection,
-      requirements,
-      rejected,
-      onResult: (text) => sources.push(text),
-      onPropose: (productId) => {
-        proposal = productId
-      },
-    }),
-    messages: messages.map(({ role, text }, index) => ({
-      role,
-      content:
-        index === messages.length - 1
-          ? `<build>${context}</build>\n\nAnswer in ${LANGUAGES[locale]}.\n\n${text}`
-          : text,
-    })),
+  const tools = createTools({
+    catalogue,
+    selection,
+    requirements,
+    rejected,
+    onResult: (text) => sources.push(text),
+    onPropose: (productId) => {
+      proposal = productId
+    },
   })
-
-  if (final.stop_reason === 'refusal') return { error: 'refused' }
-  const text = final.content
-    .flatMap((block) => (block.type === 'text' ? [block.text] : []))
-    .join('\n')
-    .trim()
-  // An unfinished answer, or one with invented figures, is not shown.
-  if (final.stop_reason !== 'end_turn' || !isGrounded(text, sources)) {
-    return proposal ? { text: '', productId: proposal } : { error: 'failed' }
+  const contents: Content[] = messages.map(({ role, text }, index) => ({
+    role: role === 'user' ? 'user' : 'model',
+    parts: [
+      {
+        text:
+          index === messages.length - 1
+            ? `<build>${context}</build>\n\nAnswer in ${LANGUAGES[locale]}.\n\n${text}`
+            : text,
+      },
+    ],
+  }))
+  const config = {
+    systemInstruction: SYSTEM,
+    maxOutputTokens: 16000,
+    tools: [
+      {
+        functionDeclarations: tools.map(({ name, description, input }) => ({
+          name,
+          description,
+          parametersJsonSchema: z.toJSONSchema(input),
+        })),
+      },
+    ],
   }
-  return { text, productId: proposal }
+
+  for (let turn = 0; turn < MAX_TURNS; turn += 1) {
+    const result = await client.models.generateContent({
+      model,
+      contents,
+      config,
+    })
+    const [candidate] = result.candidates ?? []
+    if (
+      result.promptFeedback?.blockReason ||
+      REFUSALS.has(candidate?.finishReason)
+    ) {
+      return { error: 'refused' }
+    }
+    const calls = result.functionCalls ?? []
+    if (calls.length > 0 && candidate?.content) {
+      // Sent back unchanged: it carries signatures that the model needs.
+      contents.push(candidate.content, {
+        role: 'user',
+        parts: calls.map(({ id, name, args }) => ({
+          functionResponse: {
+            id,
+            name,
+            response: {
+              result: tools.find((tool) => tool.name === name)?.call(args) ?? {
+                error: 'Unknown tool',
+              },
+            },
+          },
+        })),
+      })
+      continue
+    }
+    const text = (candidate?.content?.parts ?? [])
+      .flatMap((part) => (part.text && !part.thought ? [part.text] : []))
+      .join('')
+      .trim()
+    // An unfinished answer, or one with invented figures, is not shown.
+    if (
+      candidate?.finishReason === FinishReason.STOP &&
+      isGrounded(text, sources) &&
+      (text || proposal)
+    ) {
+      return { text, productId: proposal }
+    }
+    break
+  }
+  return proposal ? { text: '', productId: proposal } : { error: 'failed' }
 }
 
 // The caller's token is what grants access, so any origin may send one.
@@ -144,11 +200,13 @@ export function createHandler(options: AssistantOptions) {
       const quota = await options.takeQuota(headers)
       if (quota === 'signedOut') return reply({ error: 'signedOut' })
       if (!quota) return reply({ error: 'limit' })
-      const client = new Anthropic({
+      const client = new GoogleGenAI({
         apiKey: options.apiKey,
-        fetch: options.fetch,
-        maxRetries: 1,
-        timeout: 60_000,
+        httpOptions: {
+          fetch: options.fetch,
+          timeout: 60_000,
+          retryOptions: { attempts: 2 },
+        },
       })
       const catalogue = toView(await options.loadCatalogue(headers))
       const model = options.model ?? DEFAULT_MODEL
@@ -156,7 +214,7 @@ export function createHandler(options: AssistantOptions) {
     } catch (error) {
       // Logged for the operator; callers learn nothing about the cause.
       console.error('The assistant failed', error)
-      const isBusy = error instanceof Anthropic.RateLimitError
+      const isBusy = error instanceof ApiError && error.status === 429
       return reply({ error: isBusy ? 'limit' : 'failed' })
     }
   }

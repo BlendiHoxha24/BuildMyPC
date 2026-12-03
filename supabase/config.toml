@@ -2,7 +2,7 @@ project_id = "buildmypc"
 
 [db.seed]
 enabled = true
-sql_paths = ["./seed.sql"]
+sql_paths = ["./seed.sql", "./products.sql"]
 
 [functions.assistant]
 # The function checks the caller through the database, which verifies the token.

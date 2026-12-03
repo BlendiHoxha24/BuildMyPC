@@ -25,6 +25,8 @@ export const assistantRequestSchema = z.object({
     .max(MAX_HISTORY)
     .refine((messages) => messages.at(-1)?.role === 'user'),
   locale: z.enum(['en', 'sq']),
+  /** The person has agreed to the provider's conditions. */
+  hasAgreed: z.literal(true),
 })
 
 export const ASSISTANT_ERRORS = [

@@ -21,8 +21,8 @@ npm run dev
 ```
 
 Open http://localhost:5173. Nothing else is needed: without a database the app runs in
-**demo mode**. Its parts and prices are invented and labelled as samples, builds stay in
-the browser, anyone can open `/admin`, and there are no accounts or AI chat.
+**demo mode**. It shows real products without prices, and invented ones with prices that are
+labelled as samples. Builds stay in the browser, anyone can open `/admin`, and there are no accounts or AI chat.
 
 To connect a database, accounts and the assistant, follow [docs/setup.md](docs/setup.md).
 
@@ -42,7 +42,7 @@ To connect a database, accounts and the assistant, follow [docs/setup.md](docs/s
 | Guide                                                    | Covers                                     |
 | -------------------------------------------------------- | ------------------------------------------ |
 | [docs/setup.md](docs/setup.md)                           | Supabase, the AI provider, the first admin |
-| [docs/deployment.md](docs/deployment.md)                 | Vercel, Netlify and the checklist          |
+| [docs/deployment.md](docs/deployment.md)                 | Netlify and the launch checklist           |
 | [docs/database.md](docs/database.md)                     | Tables, access rules and changing them     |
 | [docs/importing.md](docs/importing.md)                   | Products and prices from files             |
 | [docs/store-integrations.md](docs/store-integrations.md) | What is known about each store             |

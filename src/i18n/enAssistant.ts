@@ -41,5 +41,10 @@ export const assistant = {
   assistant: 'Assistant',
   proposed: 'It suggested a part, shown above.',
   clear: 'Clear conversation',
+  consentData:
+    'The assistant is Google Gemini. Your questions, answers and chosen parts are sent to Google, which may use them to improve its products. People may read them, so leave out anything personal.',
+  consentWho:
+    'You must be 18 or older, and not be in the European Economic Area, Switzerland or the United Kingdom.',
+  agree: 'This applies to me, continue',
   errors,
 }

@@ -1,9 +1,11 @@
 // @vitest-environment node
+import { readFile } from 'node:fs/promises'
 import { createClient } from '@supabase/supabase-js'
 import { beforeAll, describe, expect, test } from 'vitest'
-import { demoCatalogue, demoOffers } from '@/catalogue/demoData'
+import { demoCatalogue, demoOffers, realProducts } from '@/catalogue/demoData'
 import { demoProducts } from '@/catalogue/demoProducts'
 import { createSupabaseBackend } from '@/services/api/supabaseBackend'
+import { KNOWN_STORES } from '@/store-integrations/stores'
 import type { BuildDraft } from '@/types/build'
 import { createEmulator } from './emulator.ts'
 
@@ -263,4 +265,21 @@ test('deleting an account removes its private data', async () => {
     [user.id],
   )
   expect(rows).toEqual([])
+})
+
+test('a new database starts with the real stores and products', async () => {
+  const fresh = await createEmulator()
+  for (const file of ['seed.sql', 'products.sql']) {
+    const path = new URL(`../${file}`, import.meta.url)
+    await fresh.db.exec(await readFile(path, 'utf8'))
+  }
+  const client = createClient('http://emulator.test', 'publishable-key', {
+    global: { fetch: fresh.fetch },
+    auth: { persistSession: false, autoRefreshToken: false },
+  })
+  const { products, stores } = await createSupabaseBackend(client).catalogue()
+  const byId = (a: { id: string }, b: { id: string }) =>
+    a.id.localeCompare(b.id)
+  expect(products.sort(byId)).toEqual(realProducts.toSorted(byId))
+  expect(stores.sort(byId)).toEqual(KNOWN_STORES.toSorted(byId))
 })

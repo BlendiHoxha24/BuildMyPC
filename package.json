@@ -31,9 +31,9 @@
     "zustand": "^5.1.0"
   },
   "devDependencies": {
-    "@anthropic-ai/sdk": "^1.16.0",
     "@electric-sql/pglite": "^0.6.1",
     "@eslint/js": "^10.0.1",
+    "@google/genai": "^3.7.0",
     "@playwright/test": "^1.65.2",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.2",
@@ -61,8 +61,5 @@
   },
   "engines": {
     "node": "^22.22.0 || ^24.0.0 || >=26.0.0"
-  },
-  "overrides": {
-    "@stablelib/ed25519": "^2.1.1"
   }
 }

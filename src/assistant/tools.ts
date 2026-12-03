@@ -1,4 +1,3 @@
-import { betaZodTool } from '@anthropic-ai/sdk/helpers/beta/zod'
 import { z } from 'zod'
 import { rankCandidates, targetPrice } from '@/assistant/suggest'
 import { search } from '@/catalogue/search'
@@ -20,6 +19,30 @@ const MAX_RESULTS = 12
 const category = z.enum(COMPONENT_CATEGORIES)
 const productId = z.string().describe('The id of a product in the catalogue')
 
+export interface Tool {
+  name: string
+  description: string
+  input: z.ZodType
+  /** Checks what the model sent before anything runs. */
+  call: (args: unknown) => unknown
+}
+
+function defineTool<T extends z.ZodType>({
+  run,
+  ...tool
+}: Omit<Tool, 'input' | 'call'> & {
+  input: T
+  run: (args: z.infer<T>) => unknown
+}): Tool {
+  return {
+    ...tool,
+    call: (args) => {
+      const { success, data } = tool.input.safeParse(args)
+      return success ? run(data) : { error: 'Invalid arguments' }
+    },
+  }
+}
+
 export interface ToolContext {
   catalogue: CatalogueView
   selection: Selection
@@ -37,9 +60,8 @@ export interface ToolContext {
 export function createTools(context: ToolContext) {
   const { catalogue, selection, requirements, rejected } = context
   const report = (data: unknown) => {
-    const text = JSON.stringify(data)
-    context.onResult(text)
-    return text
+    context.onResult(JSON.stringify(data))
+    return data
   }
   const find = (id: string) => catalogue.byId.get(id)
   const unknown = (id: string) =>
@@ -64,11 +86,11 @@ export function createTools(context: ToolContext) {
   })
 
   return [
-    betaZodTool({
+    defineTool({
       name: 'get_current_build',
       description:
         'The parts chosen so far, the budget and what is left of it, and all compatibility results.',
-      inputSchema: z.object({}),
+      input: z.object({}),
       run: () =>
         report({
           parts: Object.values(selection).map(({ product, price }) => ({
@@ -89,11 +111,11 @@ export function createTools(context: ToolContext) {
           })),
         }),
     }),
-    betaZodTool({
+    defineTool({
       name: 'suggest_candidates',
       description:
         'Parts of one kind that are not known to be incompatible, ranked by fixed rules, with a sensible price to aim for. Start here.',
-      inputSchema: z.object({ category }),
+      input: z.object({ category }),
       run: ({ category }) => {
         const { listings } = catalogue
         const input = { listings, selection, requirements, category }
@@ -106,10 +128,10 @@ export function createTools(context: ToolContext) {
         })
       },
     }),
-    betaZodTool({
+    defineTool({
       name: 'search_products',
       description: 'Searches the catalogue by brand, model or part number.',
-      inputSchema: z.object({
+      input: z.object({
         query: z.string(),
         category: category.optional(),
         maxPriceEur: z.number().optional(),
@@ -127,11 +149,11 @@ export function createTools(context: ToolContext) {
             .map(brief),
         ),
     }),
-    betaZodTool({
+    defineTool({
       name: 'get_product_details',
       description:
         'All known specifications of one product. A specification that is absent is unknown.',
-      inputSchema: z.object({ productId }),
+      input: z.object({ productId }),
       run: ({ productId }) => {
         const listing = find(productId)
         if (!listing) return unknown(productId)
@@ -139,10 +161,10 @@ export function createTools(context: ToolContext) {
         return report({ ...brief(listing), specs: product.specs })
       },
     }),
-    betaZodTool({
+    defineTool({
       name: 'compare_product_offers',
       description: 'What each store asks for one product.',
-      inputSchema: z.object({ productId }),
+      input: z.object({ productId }),
       run: ({ productId }) =>
         report(
           find(productId)?.offers.map((offer) => ({
@@ -153,21 +175,21 @@ export function createTools(context: ToolContext) {
           })) ?? { error: 'Unknown product' },
         ),
     }),
-    betaZodTool({
+    defineTool({
       name: 'check_compatibility',
       description:
         'Whether a product fits the current build, decided by fixed rules.',
-      inputSchema: z.object({ productId }),
+      input: z.object({ productId }),
       run: ({ productId }) => {
         const listing = find(productId)
         return listing ? report(fit(listing)) : unknown(productId)
       },
     }),
-    betaZodTool({
+    defineTool({
       name: 'propose_component',
       description:
         'Shows one product to the person, who accepts or rejects it. It is added to the build, or replaces the part of the same kind, only if they accept. The last proposal counts.',
-      inputSchema: z.object({ productId }),
+      input: z.object({ productId }),
       run: ({ productId }) => {
         const listing = find(productId)
         if (!listing) return unknown(productId)

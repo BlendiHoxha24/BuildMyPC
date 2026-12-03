@@ -53,8 +53,7 @@ export const questionnaire = {
 
 export const builder = {
   title: 'Your build',
-  demoNotice:
-    'Sample data. These parts, specifications and prices are invented.',
+  demoNotice: 'Sample data. Parts and prices marked “Sample” are invented.',
   edit: 'Edit answers',
   restart: 'Start over',
   confirmRestart: 'Start over? This removes your answers and all chosen parts.',

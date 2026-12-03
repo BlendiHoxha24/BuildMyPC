@@ -1,6 +1,6 @@
 // Serves the production build twice for the browser tests, with the headers it
 // gets when deployed: once in demo mode, and once connected to the Supabase
-// emulator with a scripted stand-in for the Claude API.
+// emulator with a scripted stand-in for the Gemini API.
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { extname, join } from 'node:path'
@@ -10,9 +10,8 @@ import { createHandler } from '@/assistant/handler'
 import { demoCatalogue } from '@/catalogue/demoData'
 import { createSupabaseBackend } from '@/services/api/supabaseBackend'
 import { createEmulator } from '../supabase/emulator/emulator.ts'
-import { fakeClaude, say, use } from '../supabase/emulator/fakeClaude.ts'
+import { fakeGemini, say, use } from '../supabase/emulator/fakeGemini.ts'
 import { ACCOUNTS, ADMIN, API, DEMO } from './addresses.ts'
-import vercel from '../vercel.json' with { type: 'json' }
 
 const MIME: Record<string, string> = {
   '.css': 'text/css',
@@ -56,8 +55,11 @@ async function serveApp(address: string, supabaseUrl: string) {
   const outDir = join('node_modules/.cache/e2e', new URL(address).port)
   await build({ logLevel: 'error', build: { outDir, emptyOutDir: true } })
 
+  const netlify = await readFile('netlify.toml', 'utf8')
+  // The first block of headers applies to every page.
+  const block = netlify.split('[headers.values]')[1]?.split('[[')[0] ?? ''
   const headers = Object.fromEntries(
-    vercel.headers[0]!.headers.map(({ key, value }) => [
+    Array.from(block.matchAll(/(S+) = "(.*)"/g), ([, key = '', value = '']) => [
       key,
       value.replace('https://*.supabase.co', supabaseUrl),
     ]),
@@ -98,7 +100,7 @@ await admin.saveOffers(demoCatalogue.offers)
 
 const assistant = createHandler({
   apiKey: 'test-key',
-  fetch: fakeClaude((_, turn) =>
+  fetch: fakeGemini((_, turn) =>
     turn === 0
       ? use('propose_component', { productId: 'demo-cpu' })
       : say('This processor suits your budget.'),

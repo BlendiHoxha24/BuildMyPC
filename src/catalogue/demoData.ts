@@ -1,6 +1,18 @@
 import { demoProducts } from '@/catalogue/demoProducts'
-import type { Catalogue, Offer, Store } from '@/catalogue/schemas'
+import products from '@/catalogue/products.json'
+import {
+  productSchema,
+  type Catalogue,
+  type Offer,
+  type Store,
+} from '@/catalogue/schemas'
 import { KNOWN_STORES } from '@/store-integrations/stores'
+
+/**
+ * Real products, with specifications read from the page in `sourceUrl`. What
+ * that page does not state is left out. They have no prices.
+ */
+export const realProducts = productSchema.array().parse(products)
 
 // DEMO DATA. Stores, prices and availability are invented. Anything that
 // renders this must label it as sample data.
@@ -64,10 +76,16 @@ export const demoOffers: Offer[] = [
   demoOffer('demo-cooler-liquid', 'store-c', 120),
 ]
 
-/** The catalogue used while no database is connected. */
+/** Sample parts and prices, with the real stores. */
 export const demoCatalogue: Catalogue = {
   products: demoProducts,
   stores: [...demoStores, ...KNOWN_STORES],
   offers: demoOffers,
   hiddenCategories: [],
+}
+
+/** The catalogue used while no database is connected. */
+export const localCatalogue: Catalogue = {
+  ...demoCatalogue,
+  products: [...realProducts, ...demoProducts],
 }

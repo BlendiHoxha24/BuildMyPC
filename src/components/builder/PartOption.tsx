@@ -3,6 +3,7 @@ import { ChooseButton } from '@/components/catalogue/ChooseButton'
 import { FitStatus } from '@/components/catalogue/FitStatus'
 import { HighlightedSpecs } from '@/components/catalogue/HighlightedSpecs'
 import { textLink } from '@/components/ui/buttonStyles'
+import { Tag } from '@/components/ui/Tag'
 import { useLocale } from '@/hooks/useLocale'
 import { useBuilderStore } from '@/state/builderStore'
 import { formatPrice } from '@/utils/formatPrice'
@@ -25,7 +26,11 @@ export function PartOption({ listing, isPreferred }: PartOptionProps) {
       className={`grid gap-x-5 gap-y-3 border-b border-edge py-5 sm:grid-cols-[1fr_auto] ${isChosen ? '-mx-4 rounded-md bg-aluminium px-4' : ''}`}
     >
       <div className="min-w-0">
-        <h3 className="text-lg font-semibold break-words">{product.name}</h3>
+        <h3 className="text-lg font-semibold break-words">
+          {product.name}{' '}
+          {product.isDemo && <Tag>{messages.catalogue.sample}</Tag>}
+        </h3>
+        <p className="text-sm text-ink-soft">{product.brand}</p>
         {isPreferred && (
           <p className="text-sm font-medium text-board">{builder.preferred}</p>
         )}

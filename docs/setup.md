@@ -1,7 +1,7 @@
 # Set up the database and assistant
 
-You need a [Supabase](https://supabase.com) project and, for the AI assistant, an API key
-from the [Claude Console](https://platform.claude.com). Use of the Claude API is billed.
+You need a [Supabase](https://supabase.com) project and, for the AI assistant, a free API key
+from [Google AI Studio](https://aistudio.google.com/apikey).
 
 ## 1. Database
 
@@ -11,7 +11,7 @@ npx supabase link --project-ref <your-project-ref>
 npx supabase db push --include-seed
 ```
 
-This creates the tables, access rules and five real stores. It adds no products or prices.
+This creates the tables, access rules and five real stores and 31 real products. It adds no prices.
 
 ## 2. The app
 
@@ -44,15 +44,20 @@ Nobody can become an administrator from within the app.
 ## 5. AI assistant (optional)
 
 ```sh
-npx supabase secrets set ANTHROPIC_API_KEY=<your-key>
+npx supabase secrets set GEMINI_API_KEY=<your-key>
 npm run build:functions
 npx supabase functions deploy assistant
 ```
 
-Without it, the rule-based suggestions still work. To use another Claude model, set the
+Without it, the rule-based suggestions still work. To use another Gemini model, set the
 `ASSISTANT_MODEL` secret; the default is in `src/assistant/handler.ts`. Each user can ask
-40 questions an hour. Set a spending limit in the Claude Console as well. The assistant
+40 questions an hour. The assistant
 receives the person's answers, chosen parts and messages, but not their account details.
+
+The default model, `gemini-3.8-flash`, was free to use on 3 December 2026. Google's free tier has
+conditions: the assistant may not be offered to people under 18 or in the European Economic
+Area, Switzerland or the United Kingdom, and Google may use what is sent. The app asks people
+to confirm this first. To drop those limits, use a paid key and change that text.
 
 ## All settings
 
@@ -60,5 +65,5 @@ receives the person's answers, chosen parts and messages, but not their account 
 | ------------------------------- | ---------------------- | ------------ |
 | `VITE_SUPABASE_URL`             | `.env.local`, web host | Database     |
 | `VITE_SUPABASE_PUBLISHABLE_KEY` | `.env.local`, web host | Database     |
-| `ANTHROPIC_API_KEY`             | Supabase secrets only  | AI assistant |
+| `GEMINI_API_KEY`                | Supabase secrets only  | AI assistant |
 | `ASSISTANT_MODEL`               | Supabase secrets       | Optional     |

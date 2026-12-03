@@ -41,7 +41,7 @@ export const questionnaire: Messages['questionnaire'] = {
 export const builder: Messages['builder'] = {
   title: 'Konfigurimi yt',
   demoNotice:
-    'Të dhëna shembull. Këto pjesë, specifikime dhe çmime janë të trilluara.',
+    'Të dhëna shembull. Pjesët dhe çmimet me shenjën “Shembull” janë të trilluara.',
   edit: 'Ndrysho përgjigjet',
   restart: 'Fillo nga e para',
   confirmRestart:
@@ -101,6 +101,11 @@ export const assistant: Messages['assistant'] = {
   assistant: 'Asistenti',
   proposed: 'Sugjeroi një pjesë, që shihet më lart.',
   clear: 'Fshije bisedën',
+  consentData:
+    'Asistenti është Google Gemini. Pyetjet, përgjigjet dhe pjesët e zgjedhura i dërgohen Google, që mund t’i përdorë për t’i përmirësuar produktet e veta. Mund t’i lexojnë njerëz, prandaj mos shkruaj asgjë personale.',
+  consentWho:
+    'Duhet të jesh 18 vjeç ose më i madh, dhe të mos jesh në Zonën Ekonomike Evropiane, Zvicër ose Mbretëri të Bashkuar.',
+  agree: 'Kjo vlen për mua, vazhdo',
   errors: {
     signedOut: 'Hyr në llogari për të pyetur asistentin.',
     limit:

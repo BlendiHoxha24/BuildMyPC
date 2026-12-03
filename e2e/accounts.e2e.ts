@@ -72,6 +72,7 @@ test('the assistant suggests a part, and the person accepts it', async ({
   await answerQuestions(page, 1200)
   await page.getByRole('link', { name: 'Sign in to ask' }).click()
   await register(page)
+  await page.getByRole('button', { name: 'This applies to me' }).click()
   await page.getByLabel('Your question').fill('Which processor?')
   await page.getByRole('button', { name: 'Send' }).click()
   await expect(

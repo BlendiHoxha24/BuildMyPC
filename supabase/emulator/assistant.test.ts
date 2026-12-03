@@ -7,7 +7,7 @@ import type { AssistantReply, AssistantRequest } from '@/assistant/protocol'
 import { demoCatalogue } from '@/catalogue/demoData'
 import { createSupabaseBackend } from '@/services/api/supabaseBackend'
 import { createEmulator } from './emulator.ts'
-import { fakeClaude, lastResult, say, use, type Script } from './fakeClaude.ts'
+import { fakeGemini, lastResult, say, use, type Script } from './fakeGemini.ts'
 
 let emulator: Awaited<ReturnType<typeof createEmulator>>
 
@@ -40,6 +40,7 @@ const question: AssistantRequest = {
   rejected: [],
   messages: [{ role: 'user', text: 'Which motherboard?' }],
   locale: 'en',
+  hasAgreed: true,
 }
 
 async function ask(
@@ -47,10 +48,10 @@ async function ask(
   authorization: string,
   options: { body?: unknown; stopReason?: string; apiKey?: string } = {},
 ) {
-  const claude = fakeClaude(script, options.stopReason)
+  const gemini = fakeGemini(script, options.stopReason)
   const handler = createHandler({
     apiKey: 'apiKey' in options ? options.apiKey : 'test-key',
-    fetch: claude.fetch,
+    fetch: gemini.fetch,
     takeQuota: async (headers) => {
       const client = connect(headers.get('authorization') ?? '')
       const result = await client.rpc('take_assistant_quota')
@@ -69,7 +70,7 @@ async function ask(
     }),
   )
   const reply = (await response.json()) as AssistantReply
-  return { status: response.status, reply, requests: claude.requests }
+  return { status: response.status, reply, requests: gemini.requests }
 }
 
 let ana: string
@@ -139,7 +140,7 @@ describe('suggestions', () => {
       return calls[turn] ?? say('Done.')
     }, ana)
     const results = requests.slice(1).map(lastResult)
-    expect(results[0]).toContain('remainingEur\\":1010')
+    expect(results[0]).toContain('remainingEur":1010')
     expect(results[1]).toContain(productId)
     expect(results[2]).toContain('LGA1700')
     expect(results[3]).toContain('Demo store A')
@@ -164,9 +165,9 @@ describe('limits', () => {
   })
 
   test('refused and unfinished answers are reported as such', async () => {
-    const refused = await ask(ok, ana, { stopReason: 'refusal' })
+    const refused = await ask(ok, ana, { stopReason: 'SAFETY' })
     expect(refused.reply).toEqual({ error: 'refused' })
-    const cut = await ask(ok, ana, { stopReason: 'max_tokens' })
+    const cut = await ask(ok, ana, { stopReason: 'MAX_TOKENS' })
     expect(cut.reply).toEqual({ error: 'failed' })
   })
 

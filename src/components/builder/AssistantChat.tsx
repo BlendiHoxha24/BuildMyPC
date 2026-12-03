@@ -6,6 +6,7 @@ import {
   MAX_QUESTION_LENGTH,
   type AssistantRequest,
 } from '@/assistant/protocol'
+import { AssistantConsent } from '@/components/builder/AssistantConsent'
 import { secondaryButton, textLink } from '@/components/ui/buttonStyles'
 import { TextField } from '@/components/ui/Field'
 import { useLocale } from '@/hooks/useLocale'
@@ -15,6 +16,8 @@ import { askAssistant } from '@/services/ai/assistant'
 import { useBuilderStore } from '@/state/builderStore'
 import { itemsOf } from '@/state/selection'
 import type { ChatMessage } from '@/types/build'
+
+const CONSENT_KEY = 'buildmypc.assistant-consent'
 
 interface AssistantChatProps extends Pick<
   AssistantRequest,
@@ -36,6 +39,10 @@ export function AssistantChat({
   const messages = useBuilderStore((state) => state.messages)
   const setMessages = useBuilderStore((state) => state.setMessages)
   const [question, setQuestion] = useState('')
+  // Kept per person, because a browser can be shared.
+  const [agreedBy, setAgreedBy] = useState(() =>
+    localStorage.getItem(CONSENT_KEY),
+  )
 
   const ask = useMutation({
     mutationFn: (conversation: ChatMessage[]) =>
@@ -48,6 +55,7 @@ export function AssistantChat({
         ),
         messages: conversation.slice(-MAX_HISTORY),
         locale: language,
+        hasAgreed: true,
       }),
     onSuccess: (reply, conversation) => {
       if ('error' in reply) return
@@ -64,6 +72,17 @@ export function AssistantChat({
       <Link to="/login?next=/build" className={textLink}>
         {text.signIn}
       </Link>
+    )
+  }
+
+  if (agreedBy !== user.id) {
+    return (
+      <AssistantConsent
+        onAgree={() => {
+          localStorage.setItem(CONSENT_KEY, user.id)
+          setAgreedBy(user.id)
+        }}
+      />
     )
   }
 

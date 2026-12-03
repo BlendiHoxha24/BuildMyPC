@@ -10,6 +10,7 @@ import {
   specValues,
   statuses,
 } from '@/i18n/sq/compatibility'
+import { legal } from '@/i18n/sq/legal'
 
 export const sq: Messages = {
   parts: {
@@ -35,6 +36,7 @@ export const sq: Messages = {
   summary,
   admin,
   assistant,
+  legal,
   loading: 'Po ngarkohet',
   questionnaire,
   builder,

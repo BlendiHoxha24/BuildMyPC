@@ -4,7 +4,8 @@ Use **Admin → Import**. Choose what the file contains, download the template, 
 select it. You see the result for every row before anything is saved, and rejected rows can
 be downloaded with their reasons.
 
-Import products first: a price is only accepted for a product that already exists.
+Import products first: a price is only accepted for a product that already exists. The
+database starts with 31 real products (`supabase/products.sql`).
 
 ## Products
 

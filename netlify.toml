@@ -1,7 +1,10 @@
-# Keep these headers the same as in vercel.json; a test compares them.
+# The browser tests serve the app with these headers too.
 [build]
   command = "npm run build"
   publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
 
 [[redirects]]
   from = "/*"
