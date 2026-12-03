@@ -13,7 +13,7 @@ export function SiteHeader() {
   const linkClass = 'flex min-h-11 items-center font-medium hover:underline'
 
   return (
-    <header className="sticky top-0 z-10 border-b border-edge bg-white">
+    <header className="sticky top-0 z-10 border-b border-edge bg-white print:hidden">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between px-5 py-2.5 sm:px-8">
         <Link
           to="/"

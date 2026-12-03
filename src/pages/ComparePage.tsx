@@ -92,12 +92,13 @@ export function ComparePage() {
 
   return (
     <Page title={catalogue.compareTitle} intro={catalogue.priceNote}>
-      {/* Focusable, so the table can be scrolled with the keyboard. */}
+      {/* Focusable, so the table can be scrolled with the keyboard. Positioned,
+          so that the labels for screen readers scroll with it. */}
       <div
         role="region"
         aria-label={catalogue.compareTitle}
         tabIndex={0}
-        className="mt-8 overflow-x-auto"
+        className="relative mt-8 overflow-x-auto"
       >
         <table className="w-full min-w-max text-left">
           <thead>

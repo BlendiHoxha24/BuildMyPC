@@ -5,7 +5,7 @@ import { useLocale } from '@/hooks/useLocale'
 export function SiteFooter() {
   const { messages } = useLocale()
   return (
-    <footer className="border-t border-edge">
+    <footer className="border-t border-edge print:hidden">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-sm sm:px-8">
         <p className="text-ink-soft">{messages.footer.noSales}</p>
         <div className="flex flex-wrap items-center gap-x-8">

@@ -180,6 +180,24 @@ describe('saved builds', () => {
     expect(await ana.listBuilds()).toEqual([])
   })
 
+  test('are limited in number, but can still be saved again', async () => {
+    const { id: userId } = (await emulator.findUser(
+      'email',
+      'ben@example.com',
+    ))!
+    const id = await ben.saveBuild(draft)
+    await emulator.db.query(
+      `insert into public.builds (user_id, name, requirements)
+       select $1, 'Filler', '{}' from generate_series(2, 200)`,
+      [userId],
+    )
+    await expect(ben.saveBuild(draft)).rejects.toThrow()
+    expect(await ben.saveBuild({ ...draft, id, name: 'Again' })).toBe(id)
+    await emulator.db.query('delete from public.builds where user_id = $1', [
+      userId,
+    ])
+  })
+
   test('are out of reach for everyone else', async () => {
     const id = await ana.saveBuild(draft)
     expect(await ben.listBuilds()).toEqual([])

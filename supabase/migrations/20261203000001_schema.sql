@@ -85,7 +85,8 @@ create table public.builds (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
   name text not null check (length(name) between 1 and 80),
-  requirements jsonb not null check (jsonb_typeof(requirements) = 'object'),
+  requirements jsonb not null
+    check (jsonb_typeof(requirements) = 'object' and length(requirements::text) <= 10000),
   share_token uuid unique,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -195,3 +196,17 @@ create trigger audit after update of role on public.profiles for each row execut
 insert into public.categories (id, position) values
   ('cpu', 1), ('motherboard', 2), ('ram', 3), ('gpu', 4),
   ('storage', 5), ('psu', 6), ('case', 7), ('cooler', 8);
+
+-- Keeps one account from filling the database.
+create function public.limit_builds() returns trigger
+language plpgsql set search_path = '' as $$
+begin
+  -- Saving an existing build again also arrives here, as an upsert.
+  if not exists (select 1 from public.builds where id = new.id)
+    and (select count(*) from public.builds where user_id = new.user_id) >= 200 then
+    raise exception 'Too many saved builds' using errcode = 'check_violation';
+  end if;
+  return new;
+end $$;
+create trigger limit_builds before insert on public.builds
+  for each row execute function public.limit_builds();

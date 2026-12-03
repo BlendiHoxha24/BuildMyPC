@@ -26,6 +26,9 @@ supabase?.auth.onAuthStateChange((event, session) => {
   if (previous?.id === user?.id && previous !== undefined) return
   useSessionStore.setState({ user })
   // What one person loaded or drafted must not stay for the next.
-  if (previous !== undefined) void queryClient.resetQueries()
+  // Wait until the page has noticed the change, or it asks for the old data again.
+  if (previous !== undefined) {
+    setTimeout(() => void queryClient.resetQueries())
+  }
   if (event === 'SIGNED_OUT') useBuilderStore.getState().reset()
 })
