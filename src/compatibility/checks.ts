@@ -1,26 +1,44 @@
+import { coolerCapacity, coolerSocket } from '@/compatibility/rules/cooling'
+import {
+  coolerClearance,
+  formFactor,
+  gpuClearance,
+  psuFormFactor,
+} from '@/compatibility/rules/fit'
+import {
+  cpuMemory,
+  ramCapacity,
+  ramGeneration,
+} from '@/compatibility/rules/memory'
+import {
+  cpuSocket,
+  cpuSupport,
+  storageInterface,
+} from '@/compatibility/rules/platform'
+import { gpuConnectors, psuWattage } from '@/compatibility/rules/power'
+import type { Check } from '@/compatibility/types'
 import type { ComponentCategory } from '@/types/component'
 
-/**
- * The checks the compatibility engine will run, and the two parts each one
- * compares. This is the rule inventory only; evaluation arrives with the engine.
- */
-export const COMPATIBILITY_CHECKS = [
-  { id: 'cpuSocket', parts: ['cpu', 'motherboard'] },
-  { id: 'cpuChipset', parts: ['cpu', 'motherboard'] },
-  { id: 'ramGeneration', parts: ['ram', 'motherboard'] },
-  { id: 'storageInterface', parts: ['storage', 'motherboard'] },
-  { id: 'formFactor', parts: ['motherboard', 'case'] },
-  { id: 'gpuClearance', parts: ['gpu', 'case'] },
-  { id: 'coolerClearance', parts: ['cooler', 'case'] },
-  { id: 'gpuPower', parts: ['psu', 'gpu'] },
-  { id: 'cpuPower', parts: ['psu', 'cpu'] },
-] as const satisfies readonly {
-  id: string
-  parts: readonly [ComponentCategory, ComponentCategory]
-}[]
+/** Every compatibility check the application knows. */
+export const CHECKS = {
+  cpuSocket,
+  cpuSupport,
+  ramGeneration,
+  ramCapacity,
+  cpuMemory,
+  storageInterface,
+  formFactor,
+  gpuClearance,
+  coolerClearance,
+  coolerSocket,
+  coolerCapacity,
+  psuWattage,
+  gpuConnectors,
+  psuFormFactor,
+} satisfies Record<string, Check>
 
-export type CompatibilityCheck = (typeof COMPATIBILITY_CHECKS)[number]
-export type CompatibilityCheckId = CompatibilityCheck['id']
+export type CompatibilityCheckId = keyof typeof CHECKS
+export const CHECK_IDS = Object.keys(CHECKS) as CompatibilityCheckId[]
 
 export interface RelatedCheck {
   id: CompatibilityCheckId
@@ -29,9 +47,9 @@ export interface RelatedCheck {
 
 /** Every check involving `part`, paired with the part it is compared against. */
 export function checksFor(part: ComponentCategory): RelatedCheck[] {
-  return COMPATIBILITY_CHECKS.flatMap<RelatedCheck>(({ id, parts: [a, b] }) => {
-    if (a === part) return [{ id, otherPart: b }]
-    if (b === part) return [{ id, otherPart: a }]
-    return []
+  return CHECK_IDS.flatMap((id) => {
+    const [first, ...others] = CHECKS[id].parts
+    if (first === part) return others.map((otherPart) => ({ id, otherPart }))
+    return first && others.includes(part) ? [{ id, otherPart: first }] : []
   })
 }

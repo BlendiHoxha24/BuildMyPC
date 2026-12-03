@@ -1,13 +1,17 @@
-import { demoOffers, demoProducts, demoStores } from '@/catalogue/demoData'
+import { demoOffers, demoStores } from '@/catalogue/demoData'
+import { demoProducts } from '@/catalogue/demoProducts'
 import { findLowestOffer } from '@/catalogue/offers'
 import { PriceCell } from '@/components/home/PriceCell'
 import { useLocale } from '@/hooks/useLocale'
 import { formatPrice } from '@/utils/formatPrice'
 
+const SHOWN = ['demo-cpu', 'demo-board', 'demo-gpu', 'demo-psu']
+const products = demoProducts.filter(({ id }) => SHOWN.includes(id))
+
 export function PriceComparison() {
   const { locale, messages } = useLocale()
   const { prices } = messages
-  const rows = demoProducts.map((product) => ({
+  const rows = products.map((product) => ({
     product,
     lowest: findLowestOffer(demoOffers, product.id),
   }))

@@ -1,12 +1,26 @@
 import { z } from 'zod'
-import { COMPONENT_CATEGORIES } from '@/types/component'
+import { specSchemas } from '@/catalogue/specs'
+import type { ComponentCategory } from '@/types/component'
+
+const productOf = <C extends ComponentCategory>(category: C) =>
+  z.object({
+    id: z.string().min(1),
+    name: z.string().min(1),
+    category: z.literal(category),
+    specs: specSchemas[category],
+  })
 
 /** A canonical product, independent of any store that sells it. */
-export const productSchema = z.object({
-  id: z.string().min(1),
-  category: z.enum(COMPONENT_CATEGORIES),
-  name: z.string().min(1),
-})
+export const productSchema = z.discriminatedUnion('category', [
+  productOf('cpu'),
+  productOf('motherboard'),
+  productOf('ram'),
+  productOf('gpu'),
+  productOf('storage'),
+  productOf('psu'),
+  productOf('case'),
+  productOf('cooler'),
+])
 
 export const storeSchema = z.object({
   id: z.string().min(1),

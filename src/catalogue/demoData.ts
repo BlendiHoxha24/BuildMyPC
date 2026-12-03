@@ -1,19 +1,12 @@
-import type { Offer, Product, Store } from '@/catalogue/schemas'
+import type { Offer, Store } from '@/catalogue/schemas'
 
-// DEMO DATA. Products, stores and prices are invented. Anything that renders
-// this must label it as sample data.
+// DEMO DATA. Stores, prices and availability are invented. Anything that
+// renders this must label it as sample data.
 
 export const demoStores: Store[] = [
   { id: 'store-a', name: 'Store A' },
   { id: 'store-b', name: 'Store B' },
   { id: 'store-c', name: 'Store C' },
-]
-
-export const demoProducts: Product[] = [
-  { id: 'demo-cpu', category: 'cpu', name: 'Sample processor' },
-  { id: 'demo-board', category: 'motherboard', name: 'Sample motherboard' },
-  { id: 'demo-gpu', category: 'gpu', name: 'Sample graphics card' },
-  { id: 'demo-psu', category: 'psu', name: 'Sample power supply' },
 ]
 
 function demoOffer(
@@ -45,4 +38,24 @@ export const demoOffers: Offer[] = [
   demoOffer('demo-psu', 'store-a', 80),
   demoOffer('demo-psu', 'store-b', 70, 'out-of-stock'),
   demoOffer('demo-psu', 'store-c', 85),
+  demoOffer('demo-cpu-8core', 'store-a', 360),
+  demoOffer('demo-cpu-intel', 'store-b', 175),
+  demoOffer('demo-board-matx', 'store-c', 115),
+  demoOffer('demo-board-intel', 'store-a', 105),
+  demoOffer('demo-ram', 'store-b', 110),
+  demoOffer('demo-ram-64', 'store-a', 205),
+  demoOffer('demo-ram-ddr4', 'store-c', 45),
+  demoOffer('demo-gpu-amd', 'store-b', 540),
+  demoOffer('demo-gpu-high', 'store-a', 1050),
+  demoOffer('demo-ssd', 'store-a', 75),
+  demoOffer('demo-ssd-sata', 'store-b', 65),
+  demoOffer('demo-ssd-m2-sata', 'store-c', 40),
+  demoOffer('demo-psu-850', 'store-a', 130),
+  demoOffer('demo-psu-sfx', 'store-c', 120),
+  demoOffer('demo-case', 'store-b', 85),
+  demoOffer('demo-case-compact', 'store-a', 95),
+  // demo-case-glass has no offers, to exercise a part without a price.
+  demoOffer('demo-cooler', 'store-a', 40),
+  demoOffer('demo-cooler-low', 'store-b', 45),
+  demoOffer('demo-cooler-liquid', 'store-c', 120),
 ]

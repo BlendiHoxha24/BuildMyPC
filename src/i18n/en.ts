@@ -1,4 +1,5 @@
-import type { CompatibilityCheckId } from '@/compatibility/checks'
+import { builder, questionnaire } from '@/i18n/enBuilder'
+import { checks, reasons, specs, statuses } from '@/i18n/enCompatibility'
 import type { ComponentCategory } from '@/types/component'
 
 const parts: Record<ComponentCategory, string> = {
@@ -12,21 +13,14 @@ const parts: Record<ComponentCategory, string> = {
   cooler: 'Cooler',
 }
 
-const checks: Record<CompatibilityCheckId, string> = {
-  cpuSocket: 'Same socket',
-  cpuChipset: 'Chipset supports the processor',
-  ramGeneration: 'Same DDR generation',
-  storageInterface: 'A free slot of the right type',
-  formFactor: 'Board size fits the case',
-  gpuClearance: 'Enough length for the card',
-  coolerClearance: 'Enough height for the cooler',
-  gpuPower: 'Enough watts and the right connectors',
-  cpuPower: 'Enough watts and the right connectors',
-}
-
 export const en = {
   parts,
   checks,
+  reasons,
+  specs,
+  statuses,
+  questionnaire,
+  builder,
   nav: {
     label: 'Main',
     home: 'BuildMyPC home',
@@ -79,10 +73,6 @@ export const en = {
     notListed: 'Not listed',
     soldOut: 'Sold out',
     total: 'Total at the lowest prices',
-  },
-  build: {
-    title: 'Start a build',
-    body: 'The guided builder is still being developed. It will ask for your budget first, then suggest parts one at a time.',
   },
   components: {
     title: 'Components',

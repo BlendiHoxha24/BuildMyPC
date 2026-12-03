@@ -38,8 +38,8 @@ test('selecting a part on the board lists its checks', async () => {
     'aria-pressed',
     'true',
   )
-  expect(screen.getByText('Same DDR generation')).toBeVisible()
-  expect(screen.queryByText('Same socket')).not.toBeInTheDocument()
+  expect(screen.getByText('DDR generation')).toBeVisible()
+  expect(screen.queryByText('Socket')).not.toBeInTheDocument()
 })
 
 test('sample prices are labelled as invented', () => {

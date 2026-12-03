@@ -3,8 +3,9 @@
 Choose compatible PC parts for your budget and compare prices across stores in Kosovo.
 BuildMyPC does not sell anything; it links to the stores that do.
 
-The project is in early development. The homepage works, and the guided builder and
-component catalogue are placeholders. Prices on the homepage are invented sample data.
+The project is in early development. You can answer the questionnaire and put together a
+build with compatibility checks and a running total. All parts, specifications and prices
+are invented sample data, and a build is lost when the page reloads.
 
 ## Setup
 

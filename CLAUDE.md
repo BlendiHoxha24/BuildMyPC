@@ -10,17 +10,18 @@ and external links.
 - **The AI never decides compatibility.** It suggests; deterministic code in `src/compatibility` decides.
 - A missing or unverifiable specification yields **"Needs verification"**, never "compatible".
 - All prices are in EUR.
-- Never invent store APIs, products, prices, stock or integrations. Invented data lives in `demoData.ts` and must be labelled as sample data wherever it is shown.
+- Never invent store APIs, products, prices, stock or integrations. Invented data lives in `catalogue/demoData.ts` and `catalogue/demoProducts.ts`, and must be labelled as sample data wherever it is shown.
 - No scraping before checking a store's terms and technical restrictions. Offers come from CSV import or manual curation first.
 
 ## Status
 
 Work proceeds in phases. **Propose the next phase and wait for approval before starting it.**
 
-Phase 1 (foundation) is done: tooling, app shell, homepage, catalogue schemas and the
-list of compatibility checks. `/build` and `/components` are placeholder pages.
-Not built yet: questionnaire, builder state, compatibility evaluation, catalogue, AI,
-database, authentication, saved builds, PDF export.
+Done: the foundation (Phase 1), and the compatibility engine, builder state,
+questionnaire and builder at `/build` (Phase 2). The builder runs on demo data and
+keeps its state in memory only, so a reload clears it. `/components` is a placeholder.
+Not built yet: AI, real catalogue and stores, database, authentication, saved builds,
+PDF export.
 
 ## Commands
 
@@ -37,35 +38,44 @@ Run `npm run check` before calling work finished. To run one test file:
 
 ## Structure
 
-| Path in `src/`        | Responsibility                                                    |
-| --------------------- | ----------------------------------------------------------------- |
-| `app/`                | Providers and route table                                         |
-| `pages/`              | One component per route; composition only                         |
-| `components/`         | `ui/` reusable, `layout/` app shell, `home/` homepage sections    |
-| `hooks/`, `context/`  | Shared hooks and React context                                    |
-| `state/`              | Zustand stores (empty; the PC builder store goes here)            |
-| `services/api/`       | TanStack Query client, Supabase client and data access            |
-| `services/ai/`        | Client for the AI Edge Function (empty)                           |
-| `catalogue/`          | Product, store and offer schemas, and price logic                 |
-| `store-integrations/` | One adapter per shop, each producing validated offers (empty)     |
-| `compatibility/`      | Compatibility rules. Pure TypeScript: no React, network or AI     |
-| `i18n/`               | UI text                                                           |
-| `config/`             | Validated environment variables                                   |
-| `types/`, `utils/`    | Shared types and pure helpers                                     |
-| `tests/`              | Test setup and cross-module tests; unit tests sit beside the code |
+| Path in `src/`        | Responsibility                                                                 |
+| --------------------- | ------------------------------------------------------------------------------ |
+| `app/`                | Providers and route table                                                      |
+| `pages/`              | One component per route; composition only                                      |
+| `components/`         | `ui/` reusable, `layout/` app shell, `board/` parts board, `home/`, `builder/` |
+| `hooks/`, `context/`  | Shared hooks and React context                                                 |
+| `state/`              | Zustand stores and the pure functions that derive from them                    |
+| `services/api/`       | TanStack Query client, Supabase client and data access                         |
+| `services/ai/`        | Client for the AI Edge Function (empty)                                        |
+| `catalogue/`          | Product, specification, store and offer schemas, and price logic               |
+| `store-integrations/` | One adapter per shop, each producing validated offers (empty)                  |
+| `compatibility/`      | Compatibility rules. Pure TypeScript: no React, network or AI                  |
+| `i18n/`               | UI text                                                                        |
+| `config/`             | Validated environment variables                                                |
+| `types/`, `utils/`    | Shared types and pure helpers                                                  |
+| `tests/`              | Test setup and cross-module tests; unit tests sit beside the code              |
 
 Products are canonical and separate from offers. An offer links one product to one
 store, with its price, availability, URL and last-checked time.
+
+## Compatibility engine
+
+- `checkBuild(specs)` in `engine.ts` runs every check in `checks.ts`. Rules live in `rules/`.
+- A rule returns a status, a reason code and the values behind it. The wording is in `i18n/enCompatibility.ts`, and `utils/explain.ts` joins the two.
+- Specifications are optional. Absent means unknown; `0` or `[]` means known to have none. Never fill in a guess.
+- A known violation is "incompatible" even if other data is missing. "Compatible" needs all the data.
+- Compared specifications are enums. Add new sockets, chipsets and series to `catalogue/specs.ts`.
+- The power estimate is a guideline (75 W for other parts, 30% headroom). Never present it as a guarantee of stability.
 
 ## Conventions
 
 - Strict TypeScript, no `any`. Import from `src` with `@/`.
 - Keep business logic out of components; put it in a pure, tested function.
-- Zustand holds builder state, TanStack Query holds server data. Do not copy one into the other.
+- Zustand holds builder state, TanStack Query holds server data. The exception is a chosen part, which is stored with its price at that moment.
 - Validate external and user-provided data with Zod, and infer types from the schema.
 - All UI text goes in `src/i18n/en.ts`, read through `useLocale()`. To add Albanian, create `sq.ts` typed as `Messages` and provide it through `LocaleContext`.
 - Each page renders its own `<title>`.
-- Adding a compatibility check means adding its text in `en.ts` and, for a new pair of parts, a trace in `components/home/boardLayout.ts`. Types and tests enforce both.
+- Adding a compatibility check means adding its text in `enCompatibility.ts`, cases in `rules.test.ts` and, for a new pair of parts, a trace in `components/board/boardLayout.ts`. Types and tests enforce all three.
 
 ## Design
 
