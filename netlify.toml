@@ -11,11 +11,11 @@
   to = "/index.html"
   status = 200
 
-# The two sha256 values allow the badge that Netlify adds on its free plan.
+# Inline styles and the sha256 script are for the badge on Netlify's free plan.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'sha256-3y5TlF5zG6/2W5bLJcFMMnGWSDYZMPAJMXGh07elcnY=' 'sha256-9AJ8psxt7vhs/GkW/tUigvm6Yd5xqjNGJyZlJqRD2/Y=' 'sha256-Yv6L4YmEeJF7MsYF68V6e+duLBXdehXUn+9rHH2xadY='; connect-src 'self' data: blob: https://*.supabase.co; img-src 'self' data: https:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-BkKP2XO6WOEc3kXOiLr2ZoY83hamalKjPY9xBcbXVuw='; style-src 'self' 'unsafe-inline'; connect-src 'self' data: blob: https://*.supabase.co; img-src 'self' data: https:; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Content-Type-Options = "nosniff"
     Permissions-Policy = "camera=(), geolocation=(), microphone=()"
