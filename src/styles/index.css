@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@theme {
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+
+  /* Solder mask and gold contacts carry the brand; aluminium is the ground. */
+  --color-board: #0c4a3a;
+  --color-board-deep: #083529;
+  --color-trace: #3f8a73;
+  --color-silkscreen: #e6f2ec;
+  --color-contact: #e3b34f;
+  --color-aluminium: #ebeff0;
+  --color-edge: #cdd6d4;
+  --color-ink: #12251f;
+  --color-ink-soft: #4b5f58;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2 {
+    font-stretch: 112%;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-contact);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
