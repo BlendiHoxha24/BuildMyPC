@@ -3,11 +3,15 @@
 Choose compatible PC parts for your budget and compare prices across stores in Kosovo.
 BuildMyPC does not sell anything; it links to the stores that do.
 
-The project is in early development. You can answer the questionnaire and put together a
-build with compatibility checks and a running total. All parts, specifications and prices
-are invented sample data, and a build is lost when the page reloads.
+- A questionnaire, then one suggested part at a time, with a running total
+- 15 compatibility checks made by fixed rules, never by AI
+- Component catalogue with filters, comparison and store prices
+- Saved builds, shared links, printing and PDF export
+- An AI assistant that can suggest parts but not choose them
+- An admin area for products, stores, prices and file imports
+- English and Albanian
 
-## Setup
+## Run it
 
 Requires Node.js 22.22+, 24 or 26+.
 
@@ -16,24 +20,31 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:5173. No environment variables are needed yet. When Supabase is
-added, copy `.env.example` to `.env.local` and fill it in.
+Open http://localhost:5173. Nothing else is needed: without a database the app runs in
+**demo mode**. Its parts and prices are invented and labelled as samples, builds stay in
+the browser, anyone can open `/admin`, and there are no accounts or AI chat.
+
+To connect a database, accounts and the assistant, follow [docs/setup.md](docs/setup.md).
 
 ## Commands
 
-| Command           | Purpose                             |
-| ----------------- | ----------------------------------- |
-| `npm run dev`     | Start the dev server                |
-| `npm run build`   | Type-check and build to `dist/`     |
-| `npm run preview` | Serve the production build          |
-| `npm test`        | Run the tests                       |
-| `npm run lint`    | Run ESLint                          |
-| `npm run format`  | Format with Prettier                |
-| `npm run check`   | Lint, format check, tests and build |
+| Command                   | Purpose                              |
+| ------------------------- | ------------------------------------ |
+| `npm run dev`             | Start the dev server                 |
+| `npm run check`           | Lint, format check, tests and build  |
+| `npm test`                | Unit and integration tests           |
+| `npm run test:e2e`        | Browser tests (needs Microsoft Edge) |
+| `npm run build`           | Type-check and build to `dist/`      |
+| `npm run build:functions` | Bundle the AI assistant for Supabase |
 
-## Stack
+## Documentation
 
-React, Vite, TypeScript, Tailwind CSS, React Router, Zustand, TanStack Query, Supabase,
-Zod, Vitest and React Testing Library.
-
-Architecture and conventions are documented in [CLAUDE.md](CLAUDE.md).
+| Guide                                                    | Covers                                     |
+| -------------------------------------------------------- | ------------------------------------------ |
+| [docs/setup.md](docs/setup.md)                           | Supabase, the AI provider, the first admin |
+| [docs/deployment.md](docs/deployment.md)                 | Vercel, Netlify and the checklist          |
+| [docs/database.md](docs/database.md)                     | Tables, access rules and changing them     |
+| [docs/importing.md](docs/importing.md)                   | Products and prices from files             |
+| [docs/store-integrations.md](docs/store-integrations.md) | What is known about each store             |
+| [docs/testing.md](docs/testing.md)                       | What the tests cover, and what they do not |
+| [CLAUDE.md](CLAUDE.md)                                   | Architecture and conventions               |

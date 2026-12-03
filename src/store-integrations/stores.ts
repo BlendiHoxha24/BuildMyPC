@@ -7,7 +7,7 @@ import {
 } from '@/store-integrations/formats'
 
 // Stores confirmed on 2026-12-03 to sell PC components in Kosovo. None of them
-// permits automated price collection, so every adapter reads a file that the
+// has permitted automated price collection, so every adapter reads a file that the
 // store or an administrator provides. See docs/store-integrations.md.
 
 export const KNOWN_STORES: Store[] = [
