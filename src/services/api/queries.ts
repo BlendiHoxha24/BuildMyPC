@@ -18,3 +18,24 @@ export const priceHistoryQuery = (productId: string) =>
     queryKey: ['price-history', productId],
     queryFn: () => backend.priceHistory(productId),
   })
+
+export const buildsQuery = queryOptions({
+  queryKey: ['builds'],
+  queryFn: backend.listBuilds,
+})
+
+export const sharedBuildQuery = (token: string) =>
+  queryOptions({
+    queryKey: ['shared', token],
+    queryFn: () => backend.sharedBuild(token),
+  })
+
+export const importRunsQuery = queryOptions({
+  queryKey: ['import-runs'],
+  queryFn: backend.importRuns,
+})
+
+export const auditLogQuery = queryOptions({
+  queryKey: ['audit-log'],
+  queryFn: backend.auditLog,
+})

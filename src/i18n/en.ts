@@ -1,3 +1,5 @@
+import { account, builds } from '@/i18n/enAccount'
+import { admin } from '@/i18n/enAdmin'
 import { builder, questionnaire } from '@/i18n/enBuilder'
 import { catalogue, stores } from '@/i18n/enCatalogue'
 import {
@@ -7,6 +9,7 @@ import {
   specValues,
   statuses,
 } from '@/i18n/enCompatibility'
+import { summary } from '@/i18n/enSummary'
 import type { ComponentCategory } from '@/types/component'
 
 const parts: Record<ComponentCategory, string> = {
@@ -29,6 +32,10 @@ export const en = {
   statuses,
   catalogue,
   stores,
+  account,
+  builds,
+  summary,
+  admin,
   loading: 'Loading',
   questionnaire,
   builder,
@@ -38,6 +45,8 @@ export const en = {
     howItWorks: 'How it works',
     components: 'Components',
     stores: 'Stores',
+    builds: 'My builds',
+    admin: 'Admin',
     startBuild: 'Start a build',
     menu: 'Menu',
     skip: 'Skip to content',

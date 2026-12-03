@@ -33,13 +33,11 @@ export function OfferChecked({ offer }: { offer: Offer }) {
     <>
       {formatDate(offer.lastCheckedAt, locale)}{' '}
       {isStale(offer) && <Tag>{catalogue.outdated}</Tag>}
-      <span className="block text-sm text-ink-soft">
-        {offer.source === 'demo'
-          ? catalogue.sample
-          : offer.isVerified
-            ? catalogue.verified
-            : catalogue.unverified}
-      </span>
+      {offer.source !== 'demo' && (
+        <span className="block text-sm text-ink-soft">
+          {offer.isVerified ? catalogue.verified : catalogue.unverified}
+        </span>
+      )}
     </>
   )
 }

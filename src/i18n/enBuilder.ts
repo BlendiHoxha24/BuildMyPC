@@ -67,7 +67,7 @@ export const builder = {
   chosen: 'chosen',
   notChosen: 'not chosen',
   noPrice: 'No price',
-  unknownSpec: 'not specified',
+  unknownSpec: 'Not specified',
   preferred: 'Your preference',
   noOptions: 'The catalogue has no parts of this kind yet.',
   details: 'Details and prices',

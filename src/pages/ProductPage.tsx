@@ -17,7 +17,7 @@ import { allSpecs } from '@/utils/partSpecs'
 
 export function ProductPage() {
   const { locale, messages } = useLocale()
-  const { catalogue, parts, specs } = messages
+  const { builder, catalogue, parts, specs } = messages
   const { id = '' } = useParams()
   const { byId, stores } = useCatalogue()
   const history = useQuery(priceHistoryQuery(id)).data ?? []
@@ -39,7 +39,7 @@ export function ProductPage() {
     { label: catalogue.barcode, value: product.gtin },
     ...allSpecs(product, messages).map(({ ref, value }) => ({
       label: specs[ref],
-      value: value ?? catalogue.unknownSpec,
+      value: value ?? builder.unknownSpec,
     })),
   ].filter(({ value }) => value)
 
@@ -52,7 +52,9 @@ export function ProductPage() {
       )}
       <div className="mt-8 grid gap-x-16 gap-y-10 md:grid-cols-[18rem_1fr]">
         <div>
-          <ProductImage product={product} />
+          <div className="max-w-60 md:max-w-none">
+            <ProductImage product={product} />
+          </div>
           <div className="my-5">
             <FitStatus product={product} />
           </div>

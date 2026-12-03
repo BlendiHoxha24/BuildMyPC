@@ -40,6 +40,13 @@ export function matchProducts(
 const hostOf = (url: string) =>
   URL.parse(url)?.hostname.replace(/^www\./, '') ?? ''
 
+export function isOnStoreSite(url: string, { website }: Store): boolean {
+  if (!website) return true
+  const host = hostOf(url)
+  const storeHost = hostOf(website)
+  return host === storeHost || host.endsWith(`.${storeHost}`)
+}
+
 interface PreviewOptions {
   format: OfferFormat
   store: Store
@@ -104,9 +111,7 @@ export function previewOffers(
     }
 
     const item = result.data
-    const host = hostOf(item.productUrl)
-    const storeHost = store.website && hostOf(store.website)
-    if (storeHost && host !== storeHost && !host.endsWith(`.${storeHost}`)) {
+    if (!isOnStoreSite(item.productUrl, store)) {
       return reject({ code: 'wrongSite', column: 'url', value: raw.url })
     }
     if (seen.has(product.id)) return reject({ code: 'duplicate' })

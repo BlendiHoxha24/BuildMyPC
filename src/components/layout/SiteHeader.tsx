@@ -2,9 +2,12 @@ import { useState } from 'react'
 import { Link } from 'react-router'
 import { ButtonLink } from '@/components/ui/ButtonLink'
 import { useLocale } from '@/hooks/useLocale'
+import { useSession } from '@/hooks/useSession'
+import { isDemoMode } from '@/services/api'
 
 export function SiteHeader() {
-  const { nav } = useLocale().messages
+  const { account, nav } = useLocale().messages
+  const { user, isAdmin } = useSession()
   const [isOpen, setIsOpen] = useState(false)
   const close = () => setIsOpen(false)
   const linkClass = 'flex min-h-11 items-center font-medium hover:underline'
@@ -33,7 +36,7 @@ export function SiteHeader() {
         <nav
           id="main-nav"
           aria-label={nav.label}
-          className={`${isOpen ? 'flex' : 'hidden'} w-full flex-col gap-1 py-3 md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:py-0`}
+          className={`${isOpen ? 'flex' : 'hidden'} w-full flex-col gap-1 py-3 md:flex md:w-auto md:flex-row md:items-center md:gap-6 md:py-0`}
         >
           <Link to="/components" onClick={close} className={linkClass}>
             {nav.components}
@@ -41,6 +44,23 @@ export function SiteHeader() {
           <Link to="/stores" onClick={close} className={linkClass}>
             {nav.stores}
           </Link>
+          <Link to="/builds" onClick={close} className={linkClass}>
+            {nav.builds}
+          </Link>
+          {isAdmin && (
+            <Link to="/admin" onClick={close} className={linkClass}>
+              {nav.admin}
+            </Link>
+          )}
+          {!isDemoMode && (
+            <Link
+              to={user ? '/account' : '/login'}
+              onClick={close}
+              className={linkClass}
+            >
+              {user ? account.title : account.signIn}
+            </Link>
+          )}
           <ButtonLink to="/build" onClick={close}>
             {nav.startBuild}
           </ButtonLink>

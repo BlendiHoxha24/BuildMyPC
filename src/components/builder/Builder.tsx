@@ -1,10 +1,13 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router'
 import { BudgetBar } from '@/components/builder/BudgetBar'
 import { BuilderBoard } from '@/components/builder/BuilderBoard'
 import { CompatibilityReport } from '@/components/builder/CompatibilityReport'
 import { PartPicker } from '@/components/builder/PartPicker'
 import { RequirementsSummary } from '@/components/builder/RequirementsSummary'
+import { SaveBuild } from '@/components/builds/SaveBuild'
 import { secondaryButton } from '@/components/ui/buttonStyles'
+import { useCatalogue } from '@/hooks/useCatalogue'
 import { useLocale } from '@/hooks/useLocale'
 import { getCompatibility, useBuilderStore } from '@/state/builderStore'
 import type { ComponentCategory } from '@/types/component'
@@ -18,9 +21,14 @@ interface BuilderProps {
 }
 
 export function Builder({ onEdit, onRestart }: BuilderProps) {
-  const { builder } = useLocale().messages
+  const { builder, builds, summary } = useLocale().messages
+  const catalogue = useCatalogue()
   const [category, setCategory] = useState<ComponentCategory>('cpu')
   const selection = useBuilderStore((state) => state.selection)
+  const removedCount = useBuilderStore((state) => state.removedCount)
+  const refresh = useBuilderStore((state) => state.refresh)
+  // Chosen parts are kept in this browser, so their data may have changed.
+  useEffect(() => refresh(catalogue), [refresh, catalogue])
   const results = getCompatibility({ selection })
 
   return (
@@ -51,6 +59,17 @@ export function Builder({ onEdit, onRestart }: BuilderProps) {
           </div>
         </div>
         <RequirementsSummary />
+        <div className="mt-8 flex flex-wrap items-end gap-3">
+          <SaveBuild />
+          <Link to="/build/summary" className={secondaryButton}>
+            {summary.open}
+          </Link>
+        </div>
+        {removedCount > 0 && (
+          <p className="mt-4 font-medium text-verify">
+            {builds.removedParts(removedCount)}
+          </p>
+        )}
       </div>
       <BudgetBar />
       {/* On wide screens the picker sits beside the board and the report. */}

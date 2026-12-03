@@ -11,14 +11,17 @@ import { Tag } from '@/components/ui/Tag'
 import { useCatalogue } from '@/hooks/useCatalogue'
 import { useLocale } from '@/hooks/useLocale'
 
+import { useBuilderStore } from '@/state/builderStore'
+import { COMPONENT_CATEGORIES } from '@/types/component'
 import { formatPrice } from '@/utils/formatPrice'
 import { allSpecs } from '@/utils/partSpecs'
 
 export function ComparePage() {
   const { locale, messages } = useLocale()
-  const { catalogue, specs } = messages
+  const { builder, catalogue, specs } = messages
   const { byId, stores } = useCatalogue()
   const [params] = useSearchParams()
+  const selection = useBuilderStore((state) => state.selection)
   const ids = new Set(params.get('ids')?.split(','))
   const all = [...ids].flatMap((id) => byId.get(id) ?? [])
   // Only parts of one kind have the same specifications to compare.
@@ -37,6 +40,9 @@ export function ComparePage() {
     )
   }
 
+  const hasOtherParts = COMPONENT_CATEGORIES.some(
+    (other) => other !== category && selection[other],
+  )
   const specRows = listings.map(({ product }) => allSpecs(product, messages))
   const rows: {
     label: string
@@ -69,17 +75,18 @@ export function ComparePage() {
     },
     {
       label: catalogue.fit,
-      cell: ({ product }) => <FitStatus product={product} />,
+      cell: ({ product }) =>
+        hasOtherParts ? <FitStatus product={product} /> : catalogue.fitEmpty,
     },
     { label: catalogue.brand, cell: ({ product }) => product.brand },
     {
       label: catalogue.partNumber,
-      cell: ({ product }) => product.mpn ?? catalogue.unknownSpec,
+      cell: ({ product }) => product.mpn ?? builder.unknownSpec,
     },
     ...(specRows[0] ?? []).map(({ ref }, row) => ({
       label: specs[ref],
       cell: (_: Listing, column: number) =>
-        specRows[column]?.[row]?.value ?? catalogue.unknownSpec,
+        specRows[column]?.[row]?.value ?? builder.unknownSpec,
     })),
   ]
 

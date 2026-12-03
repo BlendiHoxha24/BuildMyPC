@@ -55,7 +55,11 @@ export function isSameProduct(
   )
 }
 
-function toProduct(category: ComponentCategory, { row, values }: CsvRow) {
+/** Reads a product from text, such as a CSV row or a form. */
+export function parseProduct(
+  category: ComponentCategory,
+  values: CsvRow['values'],
+) {
   const cell = (column: string) => values[column] || undefined
   const { specs, issues } = parseSpecs(category, values)
   const result = productSchema.safeParse({
@@ -84,7 +88,7 @@ function toProduct(category: ComponentCategory, { row, values }: CsvRow) {
       value: values[column],
     })
   }
-  return { row, product: result.data, problems }
+  return { product: result.data, problems }
 }
 
 export function previewProducts(
@@ -102,8 +106,9 @@ export function previewProducts(
 
   const seen: Product[] = []
   const rows = table.rows.map((csvRow): ImportRow<Product> => {
-    const { row, product, problems } = toProduct(category, csvRow)
-    const label = csvRow.values.name ?? ''
+    const { row, values } = csvRow
+    const { product, problems } = parseProduct(category, values)
+    const label = values.name ?? ''
     const reject = (issues: ImportIssue[]): ImportRow<Product> => ({
       row,
       label,

@@ -40,10 +40,12 @@ export function createSupabaseBackend(client: SupabaseClient): Backend {
         .string()
         .nullable()
         .parse(await call('set_build_sharing', { build, shared })),
-    sharedBuild: async (token) =>
-      sharedBuildSchema
-        .nullable()
-        .parse(await call('get_shared_build', { token })),
+    sharedBuild: async (token) => {
+      // Postgres rejects anything that is not a UUID; here it is just unknown.
+      if (!z.uuid().safeParse(token).success) return null
+      const build = await call('get_shared_build', { token })
+      return sharedBuildSchema.nullable().parse(build)
+    },
 
     saveProducts: (products, importRun) =>
       run('save_products', { products, run: importRun ?? null }),

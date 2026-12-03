@@ -52,7 +52,6 @@ export const catalogue = {
 
   specs: 'Specifications',
   specSource: 'Source of these specifications',
-  unknownSpec: 'Not specified',
   yes: 'Yes',
   no: 'No',
   none: 'None',
