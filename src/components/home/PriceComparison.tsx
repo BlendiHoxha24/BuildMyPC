@@ -1,20 +1,43 @@
-import { demoOffers, demoStores } from '@/catalogue/demoData'
-import { demoProducts } from '@/catalogue/demoProducts'
+import { useQuery } from '@tanstack/react-query'
 import { findLowestOffer } from '@/catalogue/offers'
 import { PriceCell } from '@/components/home/PriceCell'
+import { Tag } from '@/components/ui/Tag'
 import { useLocale } from '@/hooks/useLocale'
+import { catalogueViewQuery } from '@/services/api/queries'
 import { formatPrice } from '@/utils/formatPrice'
+import type { ComponentCategory } from '@/types/component'
 
-const SHOWN = ['demo-cpu', 'demo-board', 'demo-gpu', 'demo-psu']
-const products = demoProducts.filter(({ id }) => SHOWN.includes(id))
+const SHOWN: ComponentCategory[] = ['cpu', 'motherboard', 'gpu', 'psu']
+const MAX_STORES = 3
 
 export function PriceComparison() {
   const { locale, messages } = useLocale()
   const { prices } = messages
-  const rows = products.map((product) => ({
-    product,
-    lowest: findLowestOffer(demoOffers, product.id),
-  }))
+  const { data } = useQuery(catalogueViewQuery)
+  if (!data) return null
+
+  // The most widely sold part of each kind.
+  const shown = SHOWN.flatMap((category) => {
+    const listings = data.listings.filter(
+      ({ product, lowest }) => product.category === category && lowest,
+    )
+    return listings
+      .sort((a, b) => b.offers.length - a.offers.length)
+      .slice(0, 1)
+  })
+  const shownIds = new Set(
+    shown.flatMap(({ offers }) => offers.map(({ storeId }) => storeId)),
+  )
+  const stores = [...data.stores.values()]
+    .filter(({ id }) => shownIds.has(id))
+    .slice(0, MAX_STORES)
+  if (stores.length < 2) return null
+
+  const rows = shown.map(({ product, offers }) => {
+    const visible = offers.filter((o) => stores.some((s) => s.id === o.storeId))
+    const lowest = findLowestOffer(visible, product.id)
+    return { product, offers: visible, lowest }
+  })
   const total = rows.reduce((sum, { lowest }) => sum + (lowest?.price ?? 0), 0)
 
   return (
@@ -24,9 +47,11 @@ export function PriceComparison() {
           {prices.heading}
         </h2>
         <p className="mt-4 max-w-prose text-lg text-ink-soft">{prices.body}</p>
-        <p className="mt-10 w-fit rounded-sm bg-contact/30 px-2 py-1 text-sm font-medium">
-          {prices.demoNotice}
-        </p>
+        {data.hasDemoData && (
+          <p className="mt-10">
+            <Tag>{prices.demoNotice}</Tag>
+          </p>
+        )}
         <table
           aria-label={prices.heading}
           className="mt-4 w-full text-left text-sm tabular-nums sm:text-base"
@@ -36,7 +61,7 @@ export function PriceComparison() {
               <th scope="col" className="py-3 pr-2 font-semibold">
                 {prices.part}
               </th>
-              {demoStores.map((store) => (
+              {stores.map((store) => (
                 <th
                   key={store.id}
                   scope="col"
@@ -48,15 +73,13 @@ export function PriceComparison() {
             </tr>
           </thead>
           <tbody>
-            {rows.map(({ product, lowest }) => (
+            {rows.map(({ product, offers, lowest }) => (
               <tr key={product.id} className="border-b border-edge">
                 <th scope="row" className="py-4 pr-2 font-medium">
                   {product.name}
                 </th>
-                {demoStores.map((store) => {
-                  const offer = demoOffers.find(
-                    (o) => o.productId === product.id && o.storeId === store.id,
-                  )
+                {stores.map((store) => {
+                  const offer = offers.find((o) => o.storeId === store.id)
                   return (
                     <PriceCell
                       key={store.id}
@@ -74,7 +97,7 @@ export function PriceComparison() {
                 {prices.total}
               </th>
               <td
-                colSpan={demoStores.length}
+                colSpan={stores.length}
                 className="py-5 pl-2 text-right text-2xl font-bold"
               >
                 {formatPrice(total, locale)}

@@ -1,5 +1,12 @@
 import { builder, questionnaire } from '@/i18n/enBuilder'
-import { checks, reasons, specs, statuses } from '@/i18n/enCompatibility'
+import { catalogue, stores } from '@/i18n/enCatalogue'
+import {
+  checks,
+  reasons,
+  specs,
+  specValues,
+  statuses,
+} from '@/i18n/enCompatibility'
 import type { ComponentCategory } from '@/types/component'
 
 const parts: Record<ComponentCategory, string> = {
@@ -18,7 +25,11 @@ export const en = {
   checks,
   reasons,
   specs,
+  specValues,
   statuses,
+  catalogue,
+  stores,
+  loading: 'Loading',
   questionnaire,
   builder,
   nav: {
@@ -26,6 +37,7 @@ export const en = {
     home: 'BuildMyPC home',
     howItWorks: 'How it works',
     components: 'Components',
+    stores: 'Stores',
     startBuild: 'Start a build',
     menu: 'Menu',
     skip: 'Skip to content',
@@ -74,17 +86,14 @@ export const en = {
     soldOut: 'Sold out',
     total: 'Total at the lowest prices',
   },
-  components: {
-    title: 'Components',
-    body: 'The catalogue is still being developed. You will be able to browse parts here and compare store prices.',
-  },
   notFound: {
     title: 'Page not found',
     body: 'Check the address, or go back to the homepage.',
   },
   error: {
     title: 'This page could not be displayed',
-    body: 'Reload to try again, or go back to the homepage.',
+    body: 'Check your connection, then reload the page.',
+    reload: 'Reload',
   },
   backHome: 'Go to homepage',
 }

@@ -1,10 +1,9 @@
 import { useRef } from 'react'
-import { demoOffers } from '@/catalogue/demoData'
-import { demoProducts } from '@/catalogue/demoProducts'
-import { findLowestOffer } from '@/catalogue/offers'
 import { matchesPreference } from '@/catalogue/preferences'
 import { PartOption } from '@/components/builder/PartOption'
 import { secondaryButton } from '@/components/ui/buttonStyles'
+import { Tag } from '@/components/ui/Tag'
+import { useCatalogue } from '@/hooks/useCatalogue'
 import { useLocale } from '@/hooks/useLocale'
 import { useBuilderStore } from '@/state/builderStore'
 import { COMPONENT_CATEGORIES, type ComponentCategory } from '@/types/component'
@@ -20,12 +19,12 @@ export function PartPicker({ category, onNext }: PartPickerProps) {
   const heading = useRef<HTMLHeadingElement>(null)
   const { selection, preferences } = useBuilderStore()
 
-  const options = demoProducts
-    .filter((product) => product.category === category)
-    .map((product) => ({
-      product,
-      price: findLowestOffer(demoOffers, product.id)?.price,
-      isPreferred: matchesPreference(product, preferences),
+  const { listings } = useCatalogue()
+  const options = listings
+    .filter(({ product }) => product.category === category)
+    .map((listing) => ({
+      listing,
+      isPreferred: matchesPreference(listing.product, preferences),
     }))
     .sort((a, b) => Number(b.isPreferred) - Number(a.isPreferred))
 
@@ -45,12 +44,17 @@ export function PartPicker({ category, onNext }: PartPickerProps) {
       >
         {parts[category]}
       </h2>
-      <p className="mt-3 w-fit rounded-sm bg-contact/30 px-2 py-1 text-sm font-medium">
-        {builder.demoNotice}
-      </p>
+      {options.some(({ listing }) => listing.product.isDemo) && (
+        <p className="mt-3">
+          <Tag>{builder.demoNotice}</Tag>
+        </p>
+      )}
+      {options.length === 0 && (
+        <p className="mt-4 text-ink-soft">{builder.noOptions}</p>
+      )}
       <ul className="mt-2">
         {options.map((option) => (
-          <PartOption key={option.product.id} {...option} />
+          <PartOption key={option.listing.product.id} {...option} />
         ))}
       </ul>
       {next && (

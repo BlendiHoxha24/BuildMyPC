@@ -1,5 +1,8 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { render, screen, within } from '@testing-library/react'
+import { Suspense } from 'react'
 import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
 import { beforeEach, expect, test, vi } from 'vitest'
 import { BuildPage } from '@/pages/BuildPage'
 import { useBuilderStore } from '@/state/builderStore'
@@ -14,11 +17,20 @@ async function answerQuestionnaire(budget = '500') {
   await user.type(screen.getByLabelText('Budget in euros'), budget)
   await click('radio', 'Gaming')
   await click('button', 'Choose parts')
+  await screen.findByRole('heading', { name: 'Your build' })
 }
 
 beforeEach(() => {
   useBuilderStore.getState().reset()
-  render(<BuildPage />)
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <MemoryRouter>
+        <Suspense>
+          <BuildPage />
+        </Suspense>
+      </MemoryRouter>
+    </QueryClientProvider>,
+  )
 })
 
 test('invalid answers are explained and keep the questionnaire open', async () => {

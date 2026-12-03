@@ -1,12 +1,19 @@
+import { Link } from 'react-router'
 import { useLocale } from '@/hooks/useLocale'
 
 export function SiteFooter() {
   const { messages } = useLocale()
   return (
     <footer className="border-t border-edge">
-      <p className="mx-auto max-w-6xl px-5 py-8 text-sm text-ink-soft sm:px-8">
-        {messages.footer.noSales}
-      </p>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-6 text-sm sm:px-8">
+        <p className="text-ink-soft">{messages.footer.noSales}</p>
+        <Link
+          to="/#how-it-works"
+          className="flex min-h-11 items-center font-medium hover:underline"
+        >
+          {messages.nav.howItWorks}
+        </Link>
+      </div>
     </footer>
   )
 }

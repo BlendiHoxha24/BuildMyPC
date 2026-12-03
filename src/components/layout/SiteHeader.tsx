@@ -35,11 +35,11 @@ export function SiteHeader() {
           aria-label={nav.label}
           className={`${isOpen ? 'flex' : 'hidden'} w-full flex-col gap-1 py-3 md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:py-0`}
         >
-          <Link to="/#how-it-works" onClick={close} className={linkClass}>
-            {nav.howItWorks}
-          </Link>
           <Link to="/components" onClick={close} className={linkClass}>
             {nav.components}
+          </Link>
+          <Link to="/stores" onClick={close} className={linkClass}>
+            {nav.stores}
           </Link>
           <ButtonLink to="/build" onClick={close}>
             {nav.startBuild}

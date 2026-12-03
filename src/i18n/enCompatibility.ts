@@ -136,3 +136,12 @@ export const specs: Record<SpecRef, string> = {
   'cooler.heightMm': 'height',
   'cooler.radiatorMm': 'radiator size',
 }
+
+/** Specification values that are words rather than model codes. */
+export const specValues = {
+  air: 'air',
+  liquid: 'liquid',
+  sixPin: '6-pin',
+  eightPin: '8-pin',
+  twelveVhpwr: '12VHPWR',
+}
