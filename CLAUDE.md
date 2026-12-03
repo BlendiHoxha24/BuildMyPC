@@ -15,48 +15,49 @@ and external links.
 
 ## Status
 
-Work proceeds in phases. **Propose the next phase and wait for approval before starting it.**
+All planned phases are built. Nothing has run against a hosted Supabase project or the real
+Claude API yet, and the catalogue has no real products. Guides for both are in `docs/`.
 
-Done: the foundation (Phase 1), and the compatibility engine, builder state,
-questionnaire and builder at `/build` (Phase 2). The builder runs on demo data and
-keeps its state in memory only, so a reload clears it. `/components` is a placeholder.
-Not built yet: AI, real catalogue and stores, database, authentication, saved builds,
-PDF export.
+Without `VITE_SUPABASE_*` the app runs in **demo mode** (`isDemoMode`): sample catalogue,
+builds and admin edits in localStorage, no accounts and no AI chat.
 
 ## Commands
 
-| Command             | Purpose                             |
-| ------------------- | ----------------------------------- |
-| `npm run dev`       | Dev server                          |
-| `npm run check`     | Lint, format check, tests and build |
-| `npm test`          | Tests once (`test:watch` to watch)  |
-| `npm run typecheck` | Types only                          |
-| `npm run format`    | Apply Prettier                      |
+| Command                   | Purpose                                             |
+| ------------------------- | --------------------------------------------------- |
+| `npm run dev`             | Dev server                                          |
+| `npm run check`           | Lint, format check, tests and build                 |
+| `npm test`                | Tests once (`test:watch` to watch)                  |
+| `npm run test:e2e`        | Browser tests in Edge, against the production build |
+| `npm run typecheck`       | Types only                                          |
+| `npm run format`          | Apply Prettier                                      |
+| `npm run build:functions` | Bundle the assistant's Edge Function                |
 
-Run `npm run check` before calling work finished. To run one test file:
-`npm test -- src/catalogue/catalogue.test.ts`.
+Run `npm run check` before calling work finished, and `test:e2e` after changing pages. To run
+one test file: `npm test -- src/catalogue/catalogue.test.ts`.
 
 ## Structure
 
-| Path in `src/`        | Responsibility                                                                 |
-| --------------------- | ------------------------------------------------------------------------------ |
-| `app/`                | Providers and route table                                                      |
-| `pages/`              | One component per route; composition only                                      |
-| `components/`         | `ui/` reusable, `layout/` app shell, `board/` parts board, `home/`, `builder/` |
-| `hooks/`, `context/`  | Shared hooks and React context                                                 |
-| `state/`              | Zustand stores and the pure functions that derive from them                    |
-| `services/api/`       | TanStack Query client, Supabase client and data access                         |
-| `services/ai/`        | Client for the AI Edge Function (empty)                                        |
-| `catalogue/`          | Product, specification, store and offer schemas, and price logic               |
-| `store-integrations/` | One adapter per shop, each producing validated offers (empty)                  |
-| `compatibility/`      | Compatibility rules. Pure TypeScript: no React, network or AI                  |
-| `i18n/`               | UI text                                                                        |
-| `config/`             | Validated environment variables                                                |
-| `types/`, `utils/`    | Shared types and pure helpers                                                  |
-| `tests/`              | Test setup and cross-module tests; unit tests sit beside the code              |
+| Path in `src/`        | Responsibility                                                                |
+| --------------------- | ----------------------------------------------------------------------------- |
+| `app/`                | Providers and route table; pages load when first visited                      |
+| `pages/`              | One component per route; composition only                                     |
+| `components/`         | `ui/` is reusable, `board/` is the parts board, the rest is per feature       |
+| `hooks/`, `context/`  | Shared hooks and React context                                                |
+| `state/`              | Zustand stores and the pure functions that derive from them                   |
+| `services/api/`       | `Backend` interface, with a Supabase and a browser-storage version            |
+| `assistant/`          | Suggestion rules, and the AI assistant's server code (`main.ts` is the entry) |
+| `catalogue/`          | Product, specification, store and offer schemas, search and price logic       |
+| `import/`             | CSV and XML import: matching, validation, preview                             |
+| `store-integrations/` | File formats and which store can provide which                                |
+| `compatibility/`      | Compatibility rules. Pure TypeScript: no React, network or AI                 |
+| `i18n/`               | UI text: English, and Albanian in `sq/`                                       |
 
-Products are canonical and separate from offers. An offer links one product to one
-store, with its price, availability, URL and last-checked time.
+Outside `src/`: `supabase/migrations` is the database, `supabase/emulator` stands in for
+Supabase and the Claude API in tests, and `e2e/` holds the browser tests.
+
+Products are canonical and separate from offers. An offer links one product to one store,
+with its price, availability, URL and last-checked time.
 
 ## Compatibility engine
 
@@ -67,13 +68,19 @@ store, with its price, availability, URL and last-checked time.
 - Compared specifications are enums. Add new sockets, chipsets and series to `catalogue/specs.ts`.
 - The power estimate is a guideline (75 W for other parts, 30% headroom). Never present it as a guarantee of stability.
 
+## AI assistant
+
+- It can only propose a part (`propose_component`); the person accepts it. Rules refuse parts that do not fit.
+- `grounding.ts` drops answers with numbers the assistant was never given.
+- `suggest.ts` ranks parts by fixed rules, and works without AI.
+
 ## Conventions
 
 - Strict TypeScript, no `any`. Import from `src` with `@/`.
 - Keep business logic out of components; put it in a pure, tested function.
 - Zustand holds builder state, TanStack Query holds server data. The exception is a chosen part, which is stored with its price at that moment.
 - Validate external and user-provided data with Zod, and infer types from the schema.
-- All UI text goes in `src/i18n/en.ts`, read through `useLocale()`. To add Albanian, create `sq.ts` typed as `Messages` and provide it through `LocaleContext`.
+- All UI text goes in `src/i18n/en*.ts` and, with the same shape, `src/i18n/sq/`. Read it through `useLocale()`.
 - Each page renders its own `<title>`.
 - Adding a compatibility check means adding its text in `enCompatibility.ts`, cases in `rules.test.ts` and, for a new pair of parts, a trace in `components/board/boardLayout.ts`. Types and tests enforce all three.
 
@@ -88,6 +95,8 @@ store, with its price, availability, URL and last-checked time.
 
 - Every `VITE_` variable is public. Supabase secret/service-role keys and AI provider keys belong only in Edge Function secrets.
 - Saved configurations need Row Level Security policies in the same migration that creates the table.
+- The app reaches the database only through SQL functions. Revoke and grant each new one, and test access in `database.test.ts`.
+- Keep the headers in `vercel.json` and `netlify.toml` the same.
 - Never commit `.env` files other than `.env.example`.
 
 ## Gotchas

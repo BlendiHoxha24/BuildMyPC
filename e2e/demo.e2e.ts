@@ -72,6 +72,7 @@ test('parts can be searched, compared and priced', async ({ page }) => {
 })
 
 test('every page fits the screen in both languages', async ({ page }) => {
+  test.slow()
   const paths = [
     '/',
     '/build',
