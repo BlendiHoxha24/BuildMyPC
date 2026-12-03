@@ -3,6 +3,8 @@
 Choose compatible PC parts for your budget and compare prices across stores in Kosovo.
 BuildMyPC does not sell anything; it links to the stores that do.
 
+**Live site:** https://buildmypc-ks.netlify.app
+
 - A questionnaire, then one suggested part at a time, with a running total
 - 15 compatibility checks made by fixed rules, never by AI
 - Component catalogue with filters, comparison and store prices

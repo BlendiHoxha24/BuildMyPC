@@ -20,10 +20,12 @@ export default defineConfig({
     screen('tablet', 820, 1180),
     screen('mobile', 390, 844),
   ],
-  webServer: {
-    command: 'node scripts/e2e-server.mjs',
-    // The last address to come up.
-    url: ACCOUNTS,
-    timeout: 120_000,
-  },
+  webServer: process.env.E2E_SITE
+    ? undefined
+    : {
+        command: 'node scripts/e2e-server.mjs',
+        // The last address to come up.
+        url: ACCOUNTS,
+        timeout: 120_000,
+      },
 })
