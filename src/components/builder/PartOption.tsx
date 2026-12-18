@@ -2,6 +2,7 @@ import type { Listing } from '@/catalogue/view'
 import { ChooseButton } from '@/components/catalogue/ChooseButton'
 import { FitStatus } from '@/components/catalogue/FitStatus'
 import { HighlightedSpecs } from '@/components/catalogue/HighlightedSpecs'
+import { ProductImage } from '@/components/catalogue/ProductImage'
 import { textLink } from '@/components/ui/buttonStyles'
 import { Tag } from '@/components/ui/Tag'
 import { useLocale } from '@/hooks/useLocale'
@@ -23,8 +24,9 @@ export function PartOption({ listing, isPreferred }: PartOptionProps) {
   )
   return (
     <li
-      className={`grid gap-x-5 gap-y-3 border-b border-edge py-5 sm:grid-cols-[1fr_auto] ${isChosen ? '-mx-4 rounded-md bg-aluminium px-4' : ''}`}
+      className={`grid grid-cols-[4.5rem_1fr] gap-x-5 gap-y-3 border-b border-edge py-5 sm:grid-cols-[6rem_1fr_auto] ${isChosen ? '-mx-4 rounded-md bg-aluminium px-4' : ''}`}
     >
+      <ProductImage product={product} />
       <div className="min-w-0">
         <h3 className="text-lg font-semibold break-words">
           {product.name}{' '}
@@ -43,7 +45,7 @@ export function PartOption({ listing, isPreferred }: PartOptionProps) {
           <span className="sr-only">: {product.name}</span>
         </Link>
       </div>
-      <div className="flex items-center justify-between gap-4 sm:flex-col sm:items-end sm:justify-start">
+      <div className="col-start-2 flex items-center justify-between gap-4 sm:col-start-3 sm:flex-col sm:items-end sm:justify-start">
         <p className="text-lg font-bold tabular-nums">
           {lowest ? formatPrice(lowest.price, locale) : builder.noPrice}
         </p>

@@ -1,0 +1,14 @@
+productId,gtin,brand,mpn,name,price,currency,availability,url,sku,checkedAt
+intel-core-i5-12400f,,Intel,,Core i5-12400F,149.99,EUR,unknown,https://betatech-ks.net/products/procesor-intel-s1700-core-i5-12400f-box-6x2-5-65w-gen12,,2026-12-18T12:17:00Z
+intel-core-i5-14400f,,Intel,,Core i5-14400F,168.99,EUR,unknown,https://betatech-ks.net/products/procesor-intel-s1700-core-i5-14400f-box-gen14,,2026-12-18T12:17:00Z
+intel-core-i5-14600k,,Intel,,Core i5-14600K,272.99,EUR,unknown,https://betatech-ks.net/products/procesor-intel-s1700-core-i5-14600k-box-gen14,,2026-12-18T12:17:00Z
+intel-core-ultra-5-245k,,Intel,,Core Ultra 5 245K,215.99,EUR,unknown,https://betatech-ks.net/products/procesor-intel-s1851-core-ultra-5-245k-box-1,,2026-12-18T12:17:00Z
+asus-tuf-gaming-b850-pro-wifi7-w-neo,,ASUS,,TUF GAMING B850-PRO WIFI7 W NEO,286.99,EUR,unknown,https://betatech-ks.net/products/pllake-ame-asus-tuf-gaming-b850-pro-wifi7-w-neo-amd-am5-ddr5-atx,,2026-12-18T12:17:00Z
+asus-tuf-gaming-b850i-wifi-neo,,ASUS,,TUF GAMING B850I WIFI NEO,241.99,EUR,unknown,https://betatech-ks.net/products/pllake-ame-asus-tuf-gaming-b850i-wifi-neo-amd-am5-ddr5-atx,,2026-12-18T12:17:00Z
+asus-prime-h610m-d,,ASUS,,PRIME H610M-D,129.99,EUR,out-of-stock,https://betatech-ks.net/products/pllake-ame-asus-prime-h610m-d-intel-1700-ddr5-matx,,2026-12-18T12:17:00Z
+asus-prime-b860-plus-wifi,,ASUS,,PRIME B860-PLUS WIFI,213.99,EUR,unknown,https://betatech-ks.net/products/pllake-ame-lga1851-asus-prime-b860-plus-wifi,,2026-12-18T12:17:00Z
+corsair-vengeance-32-gb-2-x-16-gb-ddr5-6000-cl36,,Corsair,CMK32GX5M2E6000Z36,Vengeance 32 GB (2 x 16 GB) DDR5-6000 CL36,704.99,EUR,unknown,https://betatech-ks.net/products/memorie-ram-32gb-pc-6000-cl36-corsair-kit-2x16gb-vengeance-grey-retail,,2026-12-18T12:25:00Z
+corsair-vengeance-64-gb-2-x-32-gb-ddr5-6000-cl40,,Corsair,CMK64GX5M2D6000Z40,Vengeance 64 GB (2 x 32 GB) DDR5-6000 CL40,1240.99,EUR,unknown,https://betatech-ks.net/products/memorie-ram-64gb-pc-6000-cl40-corsair-kit-2x32gb-vengeance-retail,,2026-12-18T12:59:00Z
+asus-dual-geforce-rtx-5060-ti-16gb-oc,,ASUS,DUAL-RTX5060TI-O16G,Dual GeForce RTX 5060 Ti 16GB OC,999.99,EUR,unknown,https://betatech-ks.net/products/kartele-grafike-asus-dual-geforce-rtx-5060-ti-o16g-16gb-gddr7,,2026-12-18T12:17:00Z
+samsung-990-evo-plus-1-tb,,Samsung,MZ-V9S1T0BW,990 EVO Plus 1 TB,249.99,EUR,unknown,https://betatech-ks.net/products/memorie-ssd-samsung-990-evo-plus-1tb-m-2-nvme-pcie-4-0,,2026-12-18T12:17:00Z
+be-quiet-pure-rock-3-black,,be quiet!,,Pure Rock 3 Black,45.99,EUR,unknown,https://betatech-ks.net/products/ftohes-cpu-cooler-be-quiet-pure-rock-3-black,,2026-12-18T12:17:00Z

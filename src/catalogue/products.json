@@ -74,6 +74,7 @@
     "category": "motherboard",
     "brand": "ASUS",
     "name": "PRIME B650-PLUS WIFI",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/c2fa1386-221a-4263-9928-51ff27a40790/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b650-plus-wifi/techspec/",
     "specs": {
       "socket": "AM5",
@@ -96,6 +97,7 @@
     "category": "motherboard",
     "brand": "ASUS",
     "name": "TUF GAMING B650EM-PLUS WIFI",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/54ff3055-4a42-4d29-8d35-78b686de8b70/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b650em-plus-wifi/techspec/",
     "specs": {
       "socket": "AM5",
@@ -118,6 +120,7 @@
     "category": "motherboard",
     "brand": "ASUS",
     "name": "TUF GAMING B850-PRO WIFI7 W NEO",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/820e256b-e6d8-4b32-a83c-7dce87421076/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850-pro-wifi7-w-neo/techspec/",
     "specs": {
       "socket": "AM5",
@@ -140,6 +143,7 @@
     "category": "motherboard",
     "brand": "ASUS",
     "name": "TUF GAMING B850I WIFI NEO",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/8e27719b-ebe4-4fa3-9fa8-30d8c7f8056d/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-b850i-wifi-neo/techspec/",
     "specs": {
       "socket": "AM5",
@@ -162,6 +166,7 @@
     "category": "motherboard",
     "brand": "ASUS",
     "name": "TUF GAMING X870-PLUS WIFI",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/64c122cf-1bab-4bac-aa97-591e1573dd29/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/motherboards/tuf-gaming/tuf-gaming-x870-plus-wifi/techspec/",
     "specs": {
       "socket": "AM5",
@@ -184,6 +189,7 @@
     "category": "motherboard",
     "brand": "ASUS",
     "name": "PRIME B550M-A WIFI II",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/2d1010dc-327c-4b58-88fb-89a677a32b02/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b550m-a-wifi-ii/techspec/",
     "specs": {
       "socket": "AM4",
@@ -206,6 +212,7 @@
     "category": "motherboard",
     "brand": "ASUS",
     "name": "PRIME B760M-F D4",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/24e170d8-6239-4db8-84eb-efcaa75160ea/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-f-d4/techspec/",
     "specs": {
       "socket": "LGA1700",
@@ -228,6 +235,7 @@
     "category": "motherboard",
     "brand": "ASUS",
     "name": "PRIME B760M-A AX6",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/67f530aa-1a37-4732-a1a7-d1b2943f2583/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b760m-a-ax6/techspec/",
     "specs": {
       "socket": "LGA1700",
@@ -250,6 +258,7 @@
     "category": "motherboard",
     "brand": "ASUS",
     "name": "PRIME H610M-D",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/6bf4e38c-9318-413e-bb32-198201811783/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-h610m-d/techspec/",
     "specs": {
       "socket": "LGA1700",
@@ -272,6 +281,7 @@
     "category": "motherboard",
     "brand": "ASUS",
     "name": "PRIME B860-PLUS WIFI",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/ffe2dcbc-7f15-4bf4-b9ce-3f9ca09b5c4a/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/motherboards/prime/prime-b860-plus-wifi/techspec/",
     "specs": {
       "socket": "LGA1851",
@@ -295,6 +305,7 @@
     "brand": "Corsair",
     "name": "Vengeance 32 GB (2 x 16 GB) DDR5-6000 CL36",
     "mpn": "CMK32GX5M2E6000Z36",
+    "imageUrl": "https://assets.corsair.com/image/upload/c_scale%2Cq_auto%2Cw_600/products/Memory/vengeance-ddr5-config/Vengeance-DDR5-2UP-BLACK_01.png",
     "sourceUrl": "https://www.corsair.com/ww/en/p/memory/cmk32gx5m2e6000z36/vengeance-32gb-2x16gb-ddr5-dram-6000mt-s-cl36-memory-kit-cmk32gx5m2e6000z36",
     "specs": {
       "memoryType": "DDR5",
@@ -311,6 +322,7 @@
     "brand": "Corsair",
     "name": "Vengeance 64 GB (2 x 32 GB) DDR5-6000 CL40",
     "mpn": "CMK64GX5M2D6000Z40",
+    "imageUrl": "https://assets.corsair.com/image/upload/c_scale%2Cq_auto%2Cw_600/products/Memory/vengeance-ddr5-amd-blk-config/2up/VENGEANCE_DDR5_GREY_AMD_01.png",
     "sourceUrl": "https://www.corsair.com/ww/en/p/memory/cmk64gx5m2d6000z40/vengeance-64gb-2x32gb-ddr5-dram-6000mts-cl40-amd-expo-intel-xmp-memory-kit-cmk64gx5m2d6000z40",
     "specs": {
       "memoryType": "DDR5",
@@ -327,6 +339,7 @@
     "brand": "Corsair",
     "name": "Vengeance LPX 32 GB (2 x 16 GB) DDR4-3200 CL16",
     "mpn": "CMK32GX4M2E3200C16",
+    "imageUrl": "https://res.cloudinary.com/corsair-pwa/image/upload/c_scale%2Cq_auto%2Cw_600/products/Memory/CMK32GX4M2E3200C16/Gallery/VENG_LPX_BLK_01.png",
     "sourceUrl": "https://www.corsair.com/ww/en/p/memory/cmk32gx4m2e3200c16/vengeance-lpx-32gb-2-x-16gb-ddr4-dram-3200mhz-c16-memory-kit-black-cmk32gx4m2e3200c16",
     "specs": {
       "memoryType": "DDR4",
@@ -343,6 +356,7 @@
     "brand": "ASUS",
     "name": "Dual GeForce RTX 5060 8GB",
     "mpn": "DUAL-RTX5060-8G",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/53f9bac2-10d5-452c-bfba-7b2af7bc8802/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rtx5060-8g/techspec/",
     "specs": {
       "chipMaker": "NVIDIA",
@@ -363,6 +377,7 @@
     "brand": "ASUS",
     "name": "Dual GeForce RTX 5060 Ti 16GB OC",
     "mpn": "DUAL-RTX5060TI-O16G",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/d9408583-9a6f-4a2b-b721-c09f1fe8cf99/w600/fwebp",
     "sourceUrl": "https://www.asus.com/ea-sw/motherboards-components/graphics-cards/dual/dual-rtx5060ti-o16g/techspec/",
     "specs": {
       "chipMaker": "NVIDIA",
@@ -383,6 +398,7 @@
     "brand": "ASUS",
     "name": "Dual Radeon RX 9060 XT 16GB",
     "mpn": "DUAL-RX9060XT-16G",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/04a59456-14f6-4faf-80b3-3741d56f563c/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/graphics-cards/dual/dual-rx9060xt-16g/techspec/",
     "specs": {
       "chipMaker": "AMD",
@@ -403,6 +419,7 @@
     "brand": "ASUS",
     "name": "Prime Radeon RX 9060 XT 16GB OC",
     "mpn": "PRIME-RX9060XT-O16G",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/587f1487-174b-43e2-80b6-0d889d87d627/w600/fwebp",
     "sourceUrl": "https://www.asus.com/us/motherboards-components/graphics-cards/prime/prime-rx9060xt-o16g/techspec/",
     "specs": {
       "chipMaker": "AMD",
@@ -423,6 +440,7 @@
     "brand": "ASUS",
     "name": "Prime Radeon RX 9070 XT 16GB OC",
     "mpn": "PRIME-RX9070XT-O16G",
+    "imageUrl": "https://dlcdnwebimgs.asus.com/gain/926199b9-c091-410f-a3ad-bda8a4a8f960/w600/fwebp",
     "sourceUrl": "https://www.asus.com/motherboards-components/graphics-cards/prime/prime-rx9070xt-o16g/techspec/",
     "specs": {
       "chipMaker": "AMD",
@@ -443,6 +461,7 @@
     "brand": "Samsung",
     "name": "990 EVO Plus 1 TB",
     "mpn": "MZ-V9S1T0BW",
+    "imageUrl": "https://images.samsung.com/is/image/samsung/p6pim/uk/mz-v9s1t0bw/gallery/uk-990-evo-plus-nvme-m2-ssd-mz-v9s1t0bw-544057491?$684_547_PNG$",
     "sourceUrl": "https://www.samsung.com/uk/memory-storage/nvme-ssd/990-evo-plus-1tb-nvme-pcie-gen-4-mz-v9s1t0bw/",
     "specs": {
       "interface": "M.2 NVMe",
@@ -458,6 +477,7 @@
     "brand": "Corsair",
     "name": "RM750e White",
     "mpn": "CP-9020292-NA",
+    "imageUrl": "https://assets.corsair.com/image/upload/c_scale%2Cq_auto%2Cw_600/products/Power-Supply-Units/base-rme-wht-2025-config/gallery/rm750e_wht_01.png",
     "sourceUrl": "https://www.corsair.com/us/en/p/psu/cp-9020292-na/rme-series-rm750e-fully-modular-low-noise-atx-power-supply-white-na-cp-9020292-na",
     "specs": {
       "wattageW": 750,
@@ -471,6 +491,7 @@
     "category": "psu",
     "brand": "be quiet!",
     "name": "Pure Power 13 M 750W",
+    "imageUrl": "https://www.bequiet.com/cdn/shop/files/ImageServer_784581a3-9943-439d-ba03-ea58bd95d678.webp?v=1796031621&width=600",
     "sourceUrl": "https://www.bequiet.com/de-de/products/pure-power-13-m-750w",
     "specs": {
       "wattageW": 750
@@ -483,6 +504,7 @@
     "category": "psu",
     "brand": "be quiet!",
     "name": "Pure Power 13 M 850W",
+    "imageUrl": "https://www.bequiet.com/cdn/shop/files/ImageServer_32410e6b-8278-41e8-8406-028377338a2f.webp?v=1796031602&width=600",
     "sourceUrl": "https://www.bequiet.com/de-de/products/pure-power-13-m-850w",
     "specs": {
       "wattageW": 850
@@ -496,6 +518,7 @@
     "brand": "Corsair",
     "name": "FRAME 4000D RS ARGB",
     "mpn": "CC-9011296-WW",
+    "imageUrl": "https://assets.corsair.com/image/upload/c_scale%2Cq_auto%2Cw_600/products/Cases/frame-4000d/Content/FRAME-4000D-RS-ARGB/Gallery/CC-9011296-WW_01.png",
     "sourceUrl": "https://www.corsair.com/us/en/p/pc-cases/cc-9011296-ww/frame-4000d-rs-argb-modular-mid-tower-pc-case-cc-9011296-ww",
     "specs": {
       "motherboardFormFactors": ["ATX", "Micro-ATX", "Mini-ITX"],
@@ -513,6 +536,7 @@
     "brand": "Fractal Design",
     "name": "Pop Air RGB Orange Core",
     "mpn": "FD-C-POR1A-05",
+    "imageUrl": "https://assets.fractal-design.com/images/uxzbxy2o/production/0e2296bcb6811aa9dca1252334c95e5759ce5ce2-2560x3200.png?w=600&fm=webp",
     "sourceUrl": "https://www.fractal-design.com/products/cases/pop-series/pop-air/pop-air-rgb-orange-core-tg-clear-tint/",
     "specs": {
       "motherboardFormFactors": ["ATX", "Micro-ATX", "Mini-ITX"],
@@ -530,6 +554,7 @@
     "brand": "Fractal Design",
     "name": "North Chalk White",
     "mpn": "FD-C-NOR1C-03",
+    "imageUrl": "https://assets.fractal-design.com/images/uxzbxy2o/production/1b97e24bef6749691603d959fd9951c7ca6f0d9f-2560x3200.png?w=600&fm=webp",
     "sourceUrl": "https://www.fractal-design.com/products/cases/north-series/north/",
     "specs": {
       "motherboardFormFactors": ["ATX", "Micro-ATX", "Mini-ITX"],
@@ -548,6 +573,7 @@
     "name": "Liquid Freezer III Pro 360",
     "mpn": "ACFRE00180A",
     "gtin": "4895265000249",
+    "imageUrl": "https://www.arctic.de/media/c6/8f/e4/1741780195/Liquid_Freezer_III_Pro_360_Black_g00.png",
     "sourceUrl": "https://www.arctic.de/us/Liquid-Freezer-III-Pro-360/ACFRE00180A",
     "specs": {
       "type": "liquid",
@@ -562,6 +588,7 @@
     "category": "cooler",
     "brand": "be quiet!",
     "name": "Pure Rock 3 Black",
+    "imageUrl": "https://www.bequiet.com/cdn/shop/files/ImageServer_47d18362-76a3-433a-aad0-3116c805e314.webp?v=1795696828&width=600",
     "sourceUrl": "https://www.bequiet.com/de-de/products/pure-rock-3-black",
     "specs": {
       "type": "air",

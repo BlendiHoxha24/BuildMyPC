@@ -31,3 +31,15 @@ Listings are matched by product id, barcode, brand and part number, or an identi
 in that order. Similar names are never matched. Links must be on the store's own site, and
 prices must be in EUR. Prices not checked for 7 days are marked
 "Outdated".
+
+## Curated price files
+
+`supabase/prices/` holds price lists checked by hand, one file per store and date, in the
+BuildMyPC template. Import one in **Admin → Import**: choose the store it names and the format "BuildMyPC template". A file lists
+only listings whose title names the exact model; a product left out stays "Price unavailable".
+To update prices, copy the latest file, change the prices, availability and `checkedAt`, and
+import it again: each product in the file gets its new price, and prices older than 7 days
+show as "Outdated".
+
+Some stores' terms forbid automated collection or copying (Gjirafa50, Star Tech, EGS), and
+Buton blocks AI crawlers. Don't take prices from them without the store's written permission.

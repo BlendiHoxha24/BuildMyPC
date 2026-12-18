@@ -9,6 +9,7 @@ import {
 import { AssistantChat } from '@/components/builder/AssistantChat'
 import { FitStatus } from '@/components/catalogue/FitStatus'
 import { HighlightedSpecs } from '@/components/catalogue/HighlightedSpecs'
+import { ProductImage } from '@/components/catalogue/ProductImage'
 import {
   primaryButton,
   secondaryButton,
@@ -96,16 +97,22 @@ export function Suggestion({
           )}
           {listing ? (
             <>
-              <div className="mt-3 flex items-start justify-between gap-5">
-                <h3 className="text-lg font-semibold">
-                  {listing.product.name}{' '}
-                  {listing.product.isDemo && <Tag>{words.sample}</Tag>}
-                </h3>
-                <p className="text-lg font-bold tabular-nums">
-                  {listing.lowest
-                    ? formatPrice(listing.lowest.price, locale)
-                    : builder.noPrice}
-                </p>
+              <div className="mt-3 flex items-start gap-4">
+                <ProductImage
+                  product={listing.product}
+                  className="w-16 sm:w-20"
+                />
+                <div className="flex min-w-0 flex-1 flex-wrap items-start justify-between gap-x-5 gap-y-1">
+                  <h3 className="text-lg font-semibold break-words">
+                    {listing.product.name}{' '}
+                    {listing.product.isDemo && <Tag>{words.sample}</Tag>}
+                  </h3>
+                  <p className="text-lg font-bold tabular-nums">
+                    {listing.lowest
+                      ? formatPrice(listing.lowest.price, locale)
+                      : builder.noPrice}
+                  </p>
+                </div>
               </div>
               <HighlightedSpecs product={listing.product} />
               <div className="mt-3">

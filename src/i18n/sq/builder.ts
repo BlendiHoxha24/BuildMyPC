@@ -54,7 +54,7 @@ export const builder: Messages['builder'] = {
     count === 1 ? '1 pjesë nuk ka çmim' : `${count} pjesë nuk kanë çmim`,
   chosen: 'e zgjedhur',
   notChosen: 'e pazgjedhur',
-  noPrice: 'Pa çmim',
+  noPrice: 'Çmimi nuk disponohet',
   unknownSpec: 'E papërcaktuar',
   preferred: 'Preferenca jote',
   noOptions: 'Katalogu ende nuk ka pjesë të këtij lloji.',
@@ -78,7 +78,8 @@ export const assistant: Messages['assistant'] = {
     `Është brenda shumës prej ${price} që sugjerojmë për këtë pjesë.`,
   aboveTarget: (price) =>
     `Kushton më shumë se ${price}, sa sugjerojmë për këtë pjesë.`,
-  noPrice: 'Asnjë dyqan në katalog nuk ka çmim për të.',
+  noPrice:
+    'Çmimi nuk disponohet: asnjë dyqan në katalog nuk ka çmim të verifikuar për të.',
   preferred: 'Është marka që preferon.',
   accept: 'Prano',
   another: 'Trego një tjetër',

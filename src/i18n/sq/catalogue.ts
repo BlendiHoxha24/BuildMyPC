@@ -30,7 +30,7 @@ export const catalogue: Messages['catalogue'] = {
   page: (page, total) => `Faqja ${page} nga ${total}`,
   previous: 'Mbrapa',
   next: 'Përpara',
-  noPrice: 'Pa çmim',
+  noPrice: 'Çmimi nuk disponohet',
   storeCount: (n) => (n === 1 ? '1 dyqan' : `${n} dyqane`),
   compare: 'Krahaso',
   compareTitle: 'Krahaso pjesët',

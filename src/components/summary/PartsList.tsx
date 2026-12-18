@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { HighlightedSpecs } from '@/components/catalogue/HighlightedSpecs'
 import { OfferLink } from '@/components/catalogue/OfferTable'
+import { ProductImage } from '@/components/catalogue/ProductImage'
 import { CompatibilityReport } from '@/components/builder/CompatibilityReport'
 import { DownloadPdf } from '@/components/summary/DownloadPdf'
 import { secondaryButton } from '@/components/ui/buttonStyles'
@@ -71,15 +72,21 @@ export function PartsList({
               className="grid gap-x-6 gap-y-1 border-b border-edge py-5 sm:grid-cols-[9rem_1fr_auto] print:break-inside-avoid"
             >
               <p className="text-ink-soft">{parts[product.category]}</p>
-              <div className="min-w-0">
-                <h2 className="text-lg font-semibold break-words">
-                  {product.name}{' '}
-                  {product.isDemo && <Tag>{catalogue.sample}</Tag>}
-                </h2>
-                <p className="text-sm text-ink-soft">
-                  {[product.brand, product.mpn].filter(Boolean).join(', ')}
-                </p>
-                <HighlightedSpecs product={product} />
+              <div className="flex min-w-0 gap-4">
+                <ProductImage
+                  product={product}
+                  className="w-14 sm:w-16 print:hidden"
+                />
+                <div className="min-w-0">
+                  <h2 className="text-lg font-semibold break-words">
+                    {product.name}{' '}
+                    {product.isDemo && <Tag>{catalogue.sample}</Tag>}
+                  </h2>
+                  <p className="text-sm text-ink-soft">
+                    {[product.brand, product.mpn].filter(Boolean).join(', ')}
+                  </p>
+                  <HighlightedSpecs product={product} />
+                </div>
               </div>
               <div className="sm:text-right">
                 {lowest ? (

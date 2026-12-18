@@ -65,7 +65,7 @@ export const builder = {
     count === 1 ? '1 part has no price' : `${count} parts have no price`,
   chosen: 'chosen',
   notChosen: 'not chosen',
-  noPrice: 'No price',
+  noPrice: 'Price unavailable',
   unknownSpec: 'Not specified',
   preferred: 'Your preference',
   noOptions: 'The catalogue has no parts of this kind yet.',

@@ -18,7 +18,8 @@ export const assistant = {
     `It is within the ${price} we suggest spending on this part.`,
   aboveTarget: (price: string) =>
     `It costs more than the ${price} we suggest spending on this part.`,
-  noPrice: 'No store in the catalogue has a price for it.',
+  noPrice:
+    'Price unavailable: no store in the catalogue has a verified price for it.',
   preferred: 'It is the brand you prefer.',
   accept: 'Accept',
   another: 'Show another',

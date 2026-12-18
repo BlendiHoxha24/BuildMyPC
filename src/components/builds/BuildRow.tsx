@@ -26,6 +26,10 @@ export function BuildRow({ build, builds }: BuildRowProps) {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const [isRenaming, setIsRenaming] = useState(false)
+  const selected = selectItems(build.items, catalogue)
+  const unpriced = Object.values(selected.selection).filter(
+    ({ price }) => price === undefined,
+  ).length
   const act = useMutation({
     mutationFn: (action: () => Promise<unknown>) => action(),
     onSuccess: () => queryClient.invalidateQueries(buildsQuery),
@@ -51,7 +55,12 @@ export function BuildRow({ build, builds }: BuildRowProps) {
           </h2>
           <p className="text-ink-soft">
             {text.parts(build.items.length)},{' '}
-            {formatPrice(getTotal(selectItems(build.items, catalogue)), locale)}
+            {formatPrice(getTotal(selected), locale)}
+            {unpriced > 0 && (
+              <span className="block text-sm font-medium text-verify">
+                {messages.builder.unpriced(unpriced)}
+              </span>
+            )}
             <span className="block text-sm">
               {text.updated(formatDate(build.updatedAt, locale))}
             </span>

@@ -37,7 +37,7 @@ export const catalogue = {
   page: (page: number, total: number) => `Page ${page} of ${total}`,
   previous: 'Previous',
   next: 'Next',
-  noPrice: 'No price',
+  noPrice: 'Price unavailable',
   storeCount: (n: number) => (n === 1 ? '1 store' : `${n} stores`),
 
   compare: 'Compare',
