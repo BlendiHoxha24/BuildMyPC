@@ -54,7 +54,8 @@ Without it, the rule-based suggestions still work. To use another Gemini model, 
 40 questions an hour. The assistant
 receives the person's answers, chosen parts and messages, but not their account details.
 
-The default model, `gemini-3.8-flash`, was free to use on 3 December 2026. Google's free tier has
+The default model, `gemini-3.5-flash-lite`, was free to use on 11 December 2026. It answers in a few
+seconds; `gemini-3.8-flash` was often overloaded on the free tier and ran out of its small allowance. Google's free tier has
 conditions: the assistant may not be offered to people under 18 or in the European Economic
 Area, Switzerland or the United Kingdom, and Google may use what is sent. The app asks people
 to confirm this first. To drop those limits, use a paid key and change that text.

@@ -2,6 +2,7 @@ import {
   ApiError,
   FinishReason,
   GoogleGenAI,
+  ThinkingLevel,
   type Content,
 } from '@google/genai'
 import { z } from 'zod'
@@ -16,9 +17,15 @@ import { toView, type CatalogueView } from '@/catalogue/view'
 import type { Catalogue } from '@/catalogue/schemas'
 import { selectItems } from '@/state/selection'
 
-const DEFAULT_MODEL = 'gemini-3.8-flash'
+// Fast, and on the free tier with a usable allowance. gemini-3.8-flash was
+// often overloaded on the free tier and took over a minute to answer.
+const DEFAULT_MODEL = 'gemini-3.5-flash-lite'
 /** Rounds of tool calls before giving up. */
 const MAX_TURNS = 12
+/** How long one answer may take, so that nobody waits for minutes. */
+const DEADLINE_MS = 50_000
+/** Gemini reports a full or overloaded model with these. */
+const BUSY = new Set([429, 503])
 
 const SYSTEM = `You help people in Kosovo choose parts for a PC in BuildMyPC, one part at a time.
 
@@ -44,6 +51,8 @@ export interface AssistantOptions {
   loadCatalogue: (headers: Headers) => Promise<Catalogue>
   /** Replaced in tests, so that the rest runs for real. */
   fetch?: typeof fetch
+  /** Replaced in tests to move the clock. */
+  now?: () => number
 }
 
 /** Gemini's safety filters end an answer with one of these. */
@@ -59,6 +68,7 @@ async function answer(
   catalogue: CatalogueView,
   client: GoogleGenAI,
   model: string,
+  { now, deadline }: { now: () => number; deadline: number },
 ): Promise<AssistantReply> {
   const { requirements, items, category, rejected, messages, locale } = request
   const { selection } = selectItems(
@@ -96,6 +106,8 @@ async function answer(
   const config = {
     systemInstruction: SYSTEM,
     maxOutputTokens: 16000,
+    // Choosing one part needs little reasoning, and more makes each round slow.
+    thinkingConfig: { thinkingLevel: ThinkingLevel.LOW },
     tools: [
       {
         functionDeclarations: tools.map(({ name, description, input }) => ({
@@ -108,6 +120,10 @@ async function answer(
   }
 
   for (let turn = 0; turn < MAX_TURNS; turn += 1) {
+    if (now() > deadline) {
+      // Out of time: keep a suggestion already made, otherwise report the delay.
+      return proposal ? { text: '', productId: proposal } : { error: 'limit' }
+    }
     const result = await client.models.generateContent({
       model,
       contents,
@@ -204,17 +220,21 @@ export function createHandler(options: AssistantOptions) {
         apiKey: options.apiKey,
         httpOptions: {
           fetch: options.fetch,
-          timeout: 60_000,
+          timeout: 30_000,
           retryOptions: { attempts: 2 },
         },
       })
       const catalogue = toView(await options.loadCatalogue(headers))
       const model = options.model ?? DEFAULT_MODEL
-      return reply(await answer(body.data, catalogue, client, model))
+      const now = options.now ?? Date.now
+      const deadline = now() + DEADLINE_MS
+      return reply(
+        await answer(body.data, catalogue, client, model, { now, deadline }),
+      )
     } catch (error) {
       // Logged for the operator; callers learn nothing about the cause.
       console.error('The assistant failed', error)
-      const isBusy = error instanceof ApiError && error.status === 429
+      const isBusy = error instanceof ApiError && BUSY.has(error.status)
       return reply({ error: isBusy ? 'limit' : 'failed' })
     }
   }

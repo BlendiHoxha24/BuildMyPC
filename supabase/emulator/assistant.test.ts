@@ -46,12 +46,19 @@ const question: AssistantRequest = {
 async function ask(
   script: Script,
   authorization: string,
-  options: { body?: unknown; stopReason?: string; apiKey?: string } = {},
+  options: {
+    body?: unknown
+    stopReason?: string
+    apiKey?: string
+    status?: number
+    now?: () => number
+  } = {},
 ) {
-  const gemini = fakeGemini(script, options.stopReason)
+  const gemini = fakeGemini(script, options.stopReason, options.status)
   const handler = createHandler({
     apiKey: 'apiKey' in options ? options.apiKey : 'test-key',
     fetch: gemini.fetch,
+    now: options.now,
     takeQuota: async (headers) => {
       const client = connect(headers.get('authorization') ?? '')
       const result = await client.rpc('take_assistant_quota')
@@ -179,6 +186,34 @@ describe('limits', () => {
     expect(status).toBe(502)
     expect(reply).toEqual({ error: 'failed' })
     expect(log).toHaveBeenCalled()
+  })
+
+  test('an overloaded model is reported as busy', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined)
+    const { status, reply } = await ask(ok, ana, { status: 503 })
+    expect(status).toBe(429)
+    expect(reply).toEqual({ error: 'limit' })
+  })
+
+  test('a slow answer stops at the deadline', async () => {
+    let clock = 0
+    // Each round of tool calls takes 20 seconds.
+    const { status, reply, requests } = await ask(
+      (_, turn) => {
+        clock += 20_000
+        return use('get_current_build', { turn })
+      },
+      ana,
+      { now: () => clock },
+    )
+    expect(reply).toEqual({ error: 'limit' })
+    expect(status).toBe(429)
+    expect(requests).toHaveLength(3)
+  })
+
+  test('the model is asked to think briefly', async () => {
+    const { requests } = await ask(ok, ana)
+    expect(JSON.stringify(requests[0])).toContain('"thinkingLevel":"LOW"')
   })
 
   test('each person has an hourly allowance', async () => {

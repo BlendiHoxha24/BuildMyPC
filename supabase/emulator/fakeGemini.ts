@@ -20,11 +20,18 @@ export const use = (name: string, args: object): Part => ({
 /** Decides the reply from how many tool results have been sent so far. */
 export type Script = (request: GeminiRequest, turn: number) => Part
 
-export function fakeGemini(script: Script, finishReason = 'STOP') {
+export function fakeGemini(
+  script: Script,
+  finishReason = 'STOP',
+  status = 200,
+) {
   const requests: GeminiRequest[] = []
   const fetchGemini = async (input: RequestInfo | URL, init?: RequestInit) => {
     const request = (await new Request(input, init).json()) as GeminiRequest
     requests.push(request)
+    if (status !== 200) {
+      return Response.json({ error: { code: status } }, { status })
+    }
     // The real API refuses tool calls that come back without their signature.
     const calls = request.contents.flatMap(({ parts }) =>
       parts.filter((part) => 'functionCall' in part),
